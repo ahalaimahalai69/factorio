@@ -8,19 +8,23 @@
 * { box-sizing: border-box; }
 body { margin: 0 auto; max-width: 960px; padding: 40px 16px; background: #242324; color: #eee; font: 16px/1.5 system-ui, sans-serif; }
 h1 { margin: 0 0 4px; font-size: 28px; line-height: 1.25; }
-h2 { margin: 0; font-size: 18px; line-height: 1.35; }
+h4 { margin: 0; font-size: 18px; line-height: 1.35; }
 p { margin: 0; color: #ccc; }
 header { margin-bottom: 28px; }
 ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 8px; background: #313031; overflow-wrap: anywhere; }
 .tabs { display: none; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 .tabbed .tabs { display: flex; }
-.tabbed .section-title { display: none; }
-.section-title { margin: 28px 0 12px; font-size: 22px; }
+.tabbed .title { display: none; }
+.title { margin: 28px 0 12px; }
 [role=tab] { padding: 10px 16px; border: 0; border-radius: 6px; background: #3a393a; color: #eee; font: inherit; cursor: pointer; }
 [role=tab]:hover { background: #4a494a; }
 [role=tab][aria-selected=true] { background: #e39827; color: #1b1a1b; font-weight: 600; }
 [role=tab] span { margin-left: 4px; opacity: .75; }
+.h3 [role=tab] { padding: 6px 12px; font-size: 14px; }
+.h3 [aria-selected=true].good { background: #7fd67f; }
+.h3 [aria-selected=true].bad { background: #ff8a80; }
+.h3 [aria-selected=true].neutral { background: #cfcfcf; }
 :focus-visible { outline: 2px solid #ffb950; outline-offset: 2px; }
 .hint { margin-bottom: 16px; }
 .price { margin-top: auto; color: #ffb950; font-size: 20px; font-weight: 600; }
@@ -30,73 +34,127 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <h1>Вмешайтесь в игру</h1>
 <p>Эти команды сразу срабатывают в Factorio на стриме.</p>
 </header>
-<div class="tabs" role="tablist" aria-label="Как запустить команду">
-<button role="tab" id="tab-donation" data-for="donation" data-count="0" aria-controls="donation">За донаты <span>0</span></button>
-<button role="tab" id="tab-points" data-for="points" data-count="5" aria-controls="points">За баллы канала <span>5</span></button>
-<button role="tab" id="tab-chat" data-for="chat" data-count="0" aria-controls="chat">В чате <span>0</span></button>
+<div class="tabs h2" role="tablist" aria-label="Как запустить команду">
+<button role="tab" id="tab-donation" class="" data-for="donation" data-count="0" aria-controls="donation">За донаты <span>0</span></button>
+<button role="tab" id="tab-points" class="" data-for="points" data-count="5" aria-controls="points">За баллы канала <span>5</span></button>
+<button role="tab" id="tab-chat" class="" data-for="chat" data-count="0" aria-controls="chat">В чате <span>0</span></button>
 </div>
 <section id="donation" role="tabpanel" aria-labelledby="tab-donation">
-<h2 class="section-title">За донаты</h2>
+<h2 class="title">За донаты</h2>
+<div class="tabs h3" role="tablist" aria-label="Что делают команды">
+<button role="tab" id="tab-donation-good" class="good" data-for="donation-good" data-count="0" aria-controls="donation-good">Положительные <span>0</span></button>
+<button role="tab" id="tab-donation-bad" class="bad" data-for="donation-bad" data-count="0" aria-controls="donation-bad">Отрицательные <span>0</span></button>
+<button role="tab" id="tab-donation-neutral" class="neutral" data-for="donation-neutral" data-count="0" aria-controls="donation-neutral">Нейтральные <span>0</span></button>
+</div>
+<section id="donation-good" role="tabpanel" aria-labelledby="tab-donation-good">
+<h3 class="title">Положительные</h3>
 <p>Здесь пока нет команд.</p>
 </section>
+<section id="donation-bad" role="tabpanel" aria-labelledby="tab-donation-bad">
+<h3 class="title">Отрицательные</h3>
+<p>Здесь пока нет команд.</p>
+</section>
+<section id="donation-neutral" role="tabpanel" aria-labelledby="tab-donation-neutral">
+<h3 class="title">Нейтральные</h3>
+<p>Здесь пока нет команд.</p>
+</section>
+</section>
 <section id="points" role="tabpanel" aria-labelledby="tab-points">
-<h2 class="section-title">За баллы канала</h2>
+<h2 class="title">За баллы канала</h2>
 <p class="hint">Нажмите на баллы канала под чатом Twitch и выберите награду.</p>
+<div class="tabs h3" role="tablist" aria-label="Что делают команды">
+<button role="tab" id="tab-points-good" class="good" data-for="points-good" data-count="3" aria-controls="points-good">Положительные <span>3</span></button>
+<button role="tab" id="tab-points-bad" class="bad" data-for="points-bad" data-count="2" aria-controls="points-bad">Отрицательные <span>2</span></button>
+<button role="tab" id="tab-points-neutral" class="neutral" data-for="points-neutral" data-count="0" aria-controls="points-neutral">Нейтральные <span>0</span></button>
+</div>
+<section id="points-good" role="tabpanel" aria-labelledby="tab-points-good">
+<h3 class="title">Положительные</h3>
 <ul>
 <li>
-<h2>10 мелких кусак</h2>
-<p class="price">500 баллов</p>
-<p class="cooldown">Не чаще, чем раз в 2 мин</p>
-</li>
-<li>
-<h2>100 железных пластин</h2>
+<h4>100 железных пластин</h4>
 <p class="price">300 баллов</p>
 <p class="cooldown">Не чаще, чем раз в 1 мин</p>
 </li>
 <li>
-<h2>Ускорение на 30 секунд</h2>
+<h4>Ускорение на 30 секунд</h4>
 <p class="price">200 баллов</p>
 <p class="cooldown">Не чаще, чем раз в 1 мин</p>
 </li>
 <li>
-<h2>Полное лечение</h2>
+<h4>Полное лечение</h4>
 <p class="price">300 баллов</p>
 <p class="cooldown">Не чаще, чем раз в 30 с</p>
 </li>
+</ul>
+</section>
+<section id="points-bad" role="tabpanel" aria-labelledby="tab-points-bad">
+<h3 class="title">Отрицательные</h3>
+<ul>
 <li>
-<h2>Минус половина здоровья</h2>
+<h4>10 мелких кусак</h4>
+<p class="price">500 баллов</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+</li>
+<li>
+<h4>Минус половина здоровья</h4>
 <p class="price">400 баллов</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 </ul>
 </section>
-<section id="chat" role="tabpanel" aria-labelledby="tab-chat">
-<h2 class="section-title">В чате</h2>
+<section id="points-neutral" role="tabpanel" aria-labelledby="tab-points-neutral">
+<h3 class="title">Нейтральные</h3>
 <p>Здесь пока нет команд.</p>
 </section>
+</section>
+<section id="chat" role="tabpanel" aria-labelledby="tab-chat">
+<h2 class="title">В чате</h2>
+<p class="hint">Напишите слово в чат Twitch. Это бесплатно.</p>
+<div class="tabs h3" role="tablist" aria-label="Что делают команды">
+<button role="tab" id="tab-chat-good" class="good" data-for="chat-good" data-count="0" aria-controls="chat-good">Положительные <span>0</span></button>
+<button role="tab" id="tab-chat-bad" class="bad" data-for="chat-bad" data-count="0" aria-controls="chat-bad">Отрицательные <span>0</span></button>
+<button role="tab" id="tab-chat-neutral" class="neutral" data-for="chat-neutral" data-count="0" aria-controls="chat-neutral">Нейтральные <span>0</span></button>
+</div>
+<section id="chat-good" role="tabpanel" aria-labelledby="tab-chat-good">
+<h3 class="title">Положительные</h3>
+<p>Здесь пока нет команд.</p>
+</section>
+<section id="chat-bad" role="tabpanel" aria-labelledby="tab-chat-bad">
+<h3 class="title">Отрицательные</h3>
+<p>Здесь пока нет команд.</p>
+</section>
+<section id="chat-neutral" role="tabpanel" aria-labelledby="tab-chat-neutral">
+<h3 class="title">Нейтральные</h3>
+<p>Здесь пока нет команд.</p>
+</section>
+</section>
 <script>
-const tabs = [...document.querySelectorAll('[role=tab]')];
-const show = (tab) => {
-  for (const t of tabs) {
-    t.setAttribute('aria-selected', t === tab);
-    t.tabIndex = t === tab ? 0 : -1;
-    document.getElementById(t.dataset.for).hidden = t !== tab;
-  }
-};
-const fromAddress = () => tabs.find((t) => '#' + t.dataset.for === location.hash);
-const select = (tab) => { history.replaceState(null, '', '#' + tab.dataset.for); show(tab); };
 document.body.classList.add('tabbed');
-for (const [i, tab] of tabs.entries()) {
-  tab.onclick = () => select(tab);
-  tab.onkeydown = (event) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-    if (!step) return;
-    const next = tabs[(i + step + tabs.length) % tabs.length];
-    select(next);
-    next.focus();
+for (const list of document.querySelectorAll('[role=tablist]')) {
+  const tabs = [...list.children];
+  const show = (tab) => {
+    for (const t of tabs) {
+      t.setAttribute('aria-selected', t === tab);
+      t.tabIndex = t === tab ? 0 : -1;
+      document.getElementById(t.dataset.for).hidden = t !== tab;
+    }
   };
+  // Only the main tabs go to the address, so they can be linked to.
+  const main = list.classList.contains('h2');
+  const select = (tab) => { if (main) history.replaceState(null, '', '#' + tab.dataset.for); show(tab); };
+  const fromAddress = () => main && tabs.find((t) => '#' + t.dataset.for === location.hash);
+  tabs.forEach((tab, i) => {
+    tab.onclick = () => select(tab);
+    tab.onkeydown = (event) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+    };
+  });
+  show(fromAddress() || tabs.find((t) => t.dataset.count !== '0') || tabs[0]);
+  addEventListener('hashchange', () => { const tab = fromAddress(); if (tab) show(tab); });
 }
-show(fromAddress() ?? tabs.find((t) => t.dataset.count !== '0') ?? tabs[0]);
-addEventListener('hashchange', () => { const tab = fromAddress(); if (tab) show(tab); });
 </script>
 </html>
