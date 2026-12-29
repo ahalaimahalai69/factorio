@@ -37,7 +37,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <div class="tabs h2" role="tablist" aria-label="Как запустить команду">
 <button role="tab" id="tab-donation" class="" data-for="donation" data-count="1" aria-controls="donation">За донаты <span>1</span></button>
 <button role="tab" id="tab-points" class="" data-for="points" data-count="4" aria-controls="points">За баллы канала <span>4</span></button>
-<button role="tab" id="tab-chat" class="" data-for="chat" data-count="0" aria-controls="chat">В чате <span>0</span></button>
+<button role="tab" id="tab-chat" class="" data-for="chat" data-count="18" aria-controls="chat">В чате <span>18</span></button>
 </div>
 <section id="donation" role="tabpanel" aria-labelledby="tab-donation">
 <h2 class="title">За донаты</h2>
@@ -115,21 +115,122 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <h2 class="title">В чате</h2>
 <p class="hint">Напишите слово в чат Twitch. Это бесплатно.</p>
 <div class="tabs h3" role="tablist" aria-label="Что делают команды">
-<button role="tab" id="tab-chat-good" class="good" data-for="chat-good" data-count="0" aria-controls="chat-good">Положительные <span>0</span></button>
-<button role="tab" id="tab-chat-bad" class="bad" data-for="chat-bad" data-count="0" aria-controls="chat-bad">Отрицательные <span>0</span></button>
-<button role="tab" id="tab-chat-neutral" class="neutral" data-for="chat-neutral" data-count="0" aria-controls="chat-neutral">Нейтральные <span>0</span></button>
+<button role="tab" id="tab-chat-good" class="good" data-for="chat-good" data-count="9" aria-controls="chat-good">Положительные <span>9</span></button>
+<button role="tab" id="tab-chat-bad" class="bad" data-for="chat-bad" data-count="7" aria-controls="chat-bad">Отрицательные <span>7</span></button>
+<button role="tab" id="tab-chat-neutral" class="neutral" data-for="chat-neutral" data-count="2" aria-controls="chat-neutral">Нейтральные <span>2</span></button>
 </div>
 <section id="chat-good" role="tabpanel" aria-labelledby="tab-chat-good">
 <h3 class="title">Положительные</h3>
-<p>Здесь пока нет команд.</p>
+<ul>
+<li>
+<h4>Ускорение на 2 минуты</h4>
+<p class="price">!ускорение</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+</li>
+<li>
+<h4>Полное лечение</h4>
+<p class="price">!лечение</p>
+<p class="cooldown">Не чаще, чем раз в 30 с</p>
+</li>
+<li>
+<h4>Стартовый набор</h4>
+<p>Уголь, плиты, печи и буры для начала.</p>
+<p class="price">!старт</p>
+</li>
+<li>
+<h4>Набор «Логистика»</h4>
+<p>Конвейеры, разделители и манипуляторы.</p>
+<p class="price">!логистика</p>
+</li>
+<li>
+<h4>Набор «Производство»</h4>
+<p>Сборочные автоматы, буры, печи и опоры.</p>
+<p class="price">!производство</p>
+</li>
+<li>
+<h4>Набор «Пар»</h4>
+<p>Бойлеры и паровые двигатели.</p>
+<p class="price">!пар</p>
+</li>
+<li>
+<h4>Набор «Солнце»</h4>
+<p>Солнечные панели и аккумуляторы.</p>
+<p class="price">!солнце</p>
+</li>
+<li>
+<h4>Набор «Атом»</h4>
+<p>Реактор и всё для ядерной энергии.</p>
+<p class="price">!атом</p>
+</li>
+<li>
+<h4>Набор «Нефть»</h4>
+<p>Всё, чтобы добывать и перерабатывать нефть.</p>
+<p class="price">!нефть</p>
+</li>
+</ul>
 </section>
 <section id="chat-bad" role="tabpanel" aria-labelledby="tab-chat-bad">
 <h3 class="title">Отрицательные</h3>
-<p>Здесь пока нет команд.</p>
+<ul>
+<li>
+<h4>Атака кусак</h4>
+<p>Чем дальше развился стример, тем больше и сильнее кусаки.</p>
+<p class="price">!кусаки</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+</li>
+<li>
+<h4>Минус половина здоровья</h4>
+<p class="price">!урон</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+</li>
+<li>
+<h4>Атака плевак</h4>
+<p>Чем дальше развился стример, тем больше и сильнее плеваки.</p>
+<p class="price">!плеваки</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+</li>
+<li>
+<h4>Комбинированная атака</h4>
+<p>Кусаки и плеваки вместе. Чем дальше развился стример, тем они сильнее.</p>
+<p class="price">!атака</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+</li>
+<li>
+<h4>Пожар в лесу</h4>
+<p>Поджигает лес рядом со стримером.</p>
+<p class="price">!пожар</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+</li>
+<li>
+<h4>Землетрясение</h4>
+<p>Трясёт землю и понемногу повреждает почти все постройки вокруг.</p>
+<p class="price">!землетрясение</p>
+<p class="cooldown">Не чаще, чем раз в 5 мин</p>
+</li>
+<li>
+<h4>Гроза</h4>
+<p>Молнии с Фульгоры бьют рядом со стримером. Куда попала молния, там постройкам конец.</p>
+<p class="price">!гроза</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+</li>
+</ul>
 </section>
 <section id="chat-neutral" role="tabpanel" aria-labelledby="tab-chat-neutral">
 <h3 class="title">Нейтральные</h3>
-<p>Здесь пока нет команд.</p>
+<ul>
+<li>
+<h4>Рыбный апокалипсис</h4>
+<p>С неба падает рыба. Немного попадёт и на конвейеры.</p>
+<p class="price">!рыба</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+</li>
+<li>
+<h4>Стримерский метеоризм</h4>
+<p>У стримера вздутие живота. Лучше не стоять рядом.</p>
+<p class="price">!метеоризм</p>
+<p class="cooldown">Не чаще, чем раз в 1 мин</p>
+</li>
+</ul>
 </section>
 </section>
 <script>
