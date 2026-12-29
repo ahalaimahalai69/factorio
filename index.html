@@ -35,7 +35,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Эти команды сразу срабатывают в Factorio на стриме.</p>
 </header>
 <div class="tabs h2" role="tablist" aria-label="Как запустить команду">
-<button role="tab" id="tab-donation" class="" data-for="donation" data-count="0" aria-controls="donation">За донаты <span>0</span></button>
+<button role="tab" id="tab-donation" class="" data-for="donation" data-count="1" aria-controls="donation">За донаты <span>1</span></button>
 <button role="tab" id="tab-points" class="" data-for="points" data-count="5" aria-controls="points">За баллы канала <span>5</span></button>
 <button role="tab" id="tab-chat" class="" data-for="chat" data-count="0" aria-controls="chat">В чате <span>0</span></button>
 </div>
@@ -43,13 +43,20 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <h2 class="title">За донаты</h2>
 <p class="hint">Отправьте ровно указанную сумму, иначе команда не сработает.</p>
 <div class="tabs h3" role="tablist" aria-label="Что делают команды">
-<button role="tab" id="tab-donation-good" class="good" data-for="donation-good" data-count="0" aria-controls="donation-good">Положительные <span>0</span></button>
+<button role="tab" id="tab-donation-good" class="good" data-for="donation-good" data-count="1" aria-controls="donation-good">Положительные <span>1</span></button>
 <button role="tab" id="tab-donation-bad" class="bad" data-for="donation-bad" data-count="0" aria-controls="donation-bad">Отрицательные <span>0</span></button>
 <button role="tab" id="tab-donation-neutral" class="neutral" data-for="donation-neutral" data-count="0" aria-controls="donation-neutral">Нейтральные <span>0</span></button>
 </div>
 <section id="donation-good" role="tabpanel" aria-labelledby="tab-donation-good">
 <h3 class="title">Положительные</h3>
-<p>Здесь пока нет команд.</p>
+<ul>
+<li>
+<h4>Полное лечение</h4>
+<p class="price">100 ₽</p>
+<p>Текст доната любой</p>
+<p class="cooldown">Не чаще, чем раз в 30 с</p>
+</li>
+</ul>
 </section>
 <section id="donation-bad" role="tabpanel" aria-labelledby="tab-donation-bad">
 <h3 class="title">Отрицательные</h3>
