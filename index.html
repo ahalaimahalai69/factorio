@@ -13,51 +13,90 @@ p { margin: 0; color: #ccc; }
 header { margin-bottom: 28px; }
 ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 8px; background: #313031; overflow-wrap: anywhere; }
-dl { margin: auto 0 0; }
-dl div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid #4a494a; }
-dt { color: #bbb; }
-dd { margin: 0; color: #ffb950; font-weight: 600; text-align: right; }
+.tabs { display: none; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.tabbed .tabs { display: flex; }
+.tabbed .section-title { display: none; }
+.section-title { margin: 28px 0 12px; font-size: 22px; }
+[role=tab] { padding: 10px 16px; border: 0; border-radius: 6px; background: #3a393a; color: #eee; font: inherit; cursor: pointer; }
+[role=tab]:hover { background: #4a494a; }
+[role=tab][aria-selected=true] { background: #e39827; color: #1b1a1b; font-weight: 600; }
+[role=tab] span { margin-left: 4px; opacity: .75; }
+:focus-visible { outline: 2px solid #ffb950; outline-offset: 2px; }
+.hint { margin-bottom: 16px; }
+.price { margin-top: auto; color: #ffb950; font-size: 20px; font-weight: 600; }
 .cooldown { color: #bbb; font-size: 14px; }
 </style>
 <header>
 <h1>Вмешайтесь в игру</h1>
 <p>Эти команды сразу срабатывают в Factorio на стриме.</p>
 </header>
+<div class="tabs" role="tablist" aria-label="Как запустить команду">
+<button role="tab" id="tab-donation" data-for="donation" data-count="0" aria-controls="donation">За донаты <span>0</span></button>
+<button role="tab" id="tab-points" data-for="points" data-count="5" aria-controls="points">За баллы канала <span>5</span></button>
+<button role="tab" id="tab-chat" data-for="chat" data-count="0" aria-controls="chat">В чате <span>0</span></button>
+</div>
+<section id="donation" role="tabpanel" aria-labelledby="tab-donation">
+<h2 class="section-title">За донаты</h2>
+<p>Здесь пока нет команд.</p>
+</section>
+<section id="points" role="tabpanel" aria-labelledby="tab-points">
+<h2 class="section-title">За баллы канала</h2>
+<p class="hint">Нажмите на баллы канала под чатом Twitch и выберите награду.</p>
 <ul>
 <li>
 <h2>10 мелких кусак</h2>
-<dl>
-<div><dt>Баллы канала</dt><dd>500</dd></div>
-</dl>
+<p class="price">500 баллов</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li>
 <h2>100 железных пластин</h2>
-<dl>
-<div><dt>Баллы канала</dt><dd>300</dd></div>
-</dl>
+<p class="price">300 баллов</p>
 <p class="cooldown">Не чаще, чем раз в 1 мин</p>
 </li>
 <li>
 <h2>Ускорение на 30 секунд</h2>
-<dl>
-<div><dt>Баллы канала</dt><dd>200</dd></div>
-</dl>
+<p class="price">200 баллов</p>
 <p class="cooldown">Не чаще, чем раз в 1 мин</p>
 </li>
 <li>
 <h2>Полное лечение</h2>
-<dl>
-<div><dt>Баллы канала</dt><dd>300</dd></div>
-</dl>
+<p class="price">300 баллов</p>
 <p class="cooldown">Не чаще, чем раз в 30 с</p>
 </li>
 <li>
 <h2>Минус половина здоровья</h2>
-<dl>
-<div><dt>Баллы канала</dt><dd>400</dd></div>
-</dl>
+<p class="price">400 баллов</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 </ul>
+</section>
+<section id="chat" role="tabpanel" aria-labelledby="tab-chat">
+<h2 class="section-title">В чате</h2>
+<p>Здесь пока нет команд.</p>
+</section>
+<script>
+const tabs = [...document.querySelectorAll('[role=tab]')];
+const show = (tab) => {
+  for (const t of tabs) {
+    t.setAttribute('aria-selected', t === tab);
+    t.tabIndex = t === tab ? 0 : -1;
+    document.getElementById(t.dataset.for).hidden = t !== tab;
+  }
+};
+const fromAddress = () => tabs.find((t) => '#' + t.dataset.for === location.hash);
+const select = (tab) => { history.replaceState(null, '', '#' + tab.dataset.for); show(tab); };
+document.body.classList.add('tabbed');
+for (const [i, tab] of tabs.entries()) {
+  tab.onclick = () => select(tab);
+  tab.onkeydown = (event) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!step) return;
+    const next = tabs[(i + step + tabs.length) % tabs.length];
+    select(next);
+    next.focus();
+  };
+}
+show(fromAddress() ?? tabs.find((t) => t.dataset.count !== '0') ?? tabs[0]);
+addEventListener('hashchange', () => { const tab = fromAddress(); if (tab) show(tab); });
+</script>
 </html>
