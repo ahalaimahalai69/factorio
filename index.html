@@ -28,6 +28,9 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 :focus-visible { outline: 2px solid #ffb950; outline-offset: 2px; }
 .hint { margin-bottom: 16px; }
 .hint strong { color: #ffb950; }
+.sorting { display: none; }
+.tabbed .sorting { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; color: #ccc; }
+.sorting select { padding: 8px 10px; border: 1px solid #666; border-radius: 6px; background: #1e1d1e; color: #eee; font: inherit; }
 .price { margin-top: auto; color: #ffb950; font-size: 20px; font-weight: 600; }
 .cooldown { color: #bbb; font-size: 14px; }
 </style>
@@ -43,6 +46,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <section id="donation" role="tabpanel" aria-labelledby="tab-donation">
 <h2 class="title">За донаты</h2>
 <p class="hint"><strong>Отправьте ровно указанную сумму и напишите в тексте доната слово команды.</strong> С другой суммой или без слова команда не сработает, а донат вернуть нельзя.</p>
+<label class="sorting">Сортировка <select><option value="">Обычный порядок</option><option value="name">По алфавиту</option><option value="1">Сначала дешёвые</option><option value="-1">Сначала дорогие</option></select></label>
 <div class="tabs h3" role="tablist" aria-label="Что делают команды">
 <button role="tab" id="tab-donation-good" class="good" data-for="donation-good" data-count="14" aria-controls="donation-good">Положительные <span>14</span></button>
 <button role="tab" id="tab-donation-bad" class="bad" data-for="donation-bad" data-count="22" aria-controls="donation-bad">Отрицательные <span>22</span></button>
@@ -51,14 +55,14 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <section id="donation-good" role="tabpanel" aria-labelledby="tab-donation-good">
 <h3 class="title">Положительные</h3>
 <ul>
-<li>
+<li data-price="20">
 <h4>Ускорение на 2 минуты</h4>
 <p class="price">20 ₽</p>
 <p>Напишите в донате: «ускорение»</p>
 <p>Или бесплатно в чате: <b>!ускорение</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="20">
 <h4>Выдать чебурек стримеру</h4>
 <p>Сочный чебурек возвращает половину здоровья.</p>
 <p class="price">20 ₽</p>
@@ -66,7 +70,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!чебурек</b></p>
 <p class="cooldown">Не чаще, чем раз в 30 с</p>
 </li>
-<li>
+<li data-price="30">
 <h4>Стартовый набор</h4>
 <p>Уголь, плиты, печи и буры для начала.</p>
 <p class="price">30 ₽</p>
@@ -74,7 +78,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!старт</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="30">
 <h4>Набор «Логистика»</h4>
 <p>Конвейеры, разделители и манипуляторы.</p>
 <p class="price">30 ₽</p>
@@ -82,7 +86,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!логистика</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="30">
 <h4>Набор «Производство»</h4>
 <p>Сборочные автоматы, буры, печи и опоры.</p>
 <p class="price">30 ₽</p>
@@ -90,7 +94,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!производство</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="30">
 <h4>Набор «Пар»</h4>
 <p>Бойлеры и паровые двигатели.</p>
 <p class="price">30 ₽</p>
@@ -98,7 +102,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!пар</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="30">
 <h4>Набор «Солнце»</h4>
 <p>Солнечные панели и аккумуляторы.</p>
 <p class="price">30 ₽</p>
@@ -106,7 +110,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!солнце</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="30">
 <h4>Набор «Атом»</h4>
 <p>Реактор и всё для ядерной энергии.</p>
 <p class="price">30 ₽</p>
@@ -114,7 +118,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!атом</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="30">
 <h4>Набор «Нефть»</h4>
 <p>Всё, чтобы добывать и перерабатывать нефть.</p>
 <p class="price">30 ₽</p>
@@ -122,7 +126,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!нефть</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="100">
 <h4>Ангел-собутыльник</h4>
 <p>Спускается с небес, обнимает стримера и минуту бережёт: неуязвимость, быстрый бег и подарки с неба.</p>
 <p class="price">100 ₽</p>
@@ -130,7 +134,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!ангел</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="50">
 <h4>Бессмертие</h4>
 <p>Две минуты стример не получает урона.</p>
 <p class="price">50 ₽</p>
@@ -138,7 +142,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!бессмертие</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="50">
 <h4>Турбозавод</h4>
 <p>Две минуты все машины работают вдвое быстрее.</p>
 <p class="price">50 ₽</p>
@@ -146,7 +150,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!турбо</b></p>
 <p class="cooldown">Не чаще, чем раз в 3 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Золотой унитаз</h4>
 <p>Дар шейха ДжонЛутора. Пока стример сидит на нём, вся база работает в 5 раз быстрее.</p>
 <p class="price">500 ₽</p>
@@ -154,7 +158,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!унитаз</b></p>
 <p class="cooldown">Не чаще, чем раз в 3 мин</p>
 </li>
-<li>
+<li data-price="100">
 <h4>Обогащение ресурсов</h4>
 <p>Месторождения, где стоят буры стримера, становятся богаче на 50%.</p>
 <p class="price">100 ₽</p>
@@ -167,7 +171,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <section id="donation-bad" role="tabpanel" aria-labelledby="tab-donation-bad">
 <h3 class="title">Отрицательные</h3>
 <ul>
-<li>
+<li data-price="50">
 <h4>Атака кусак</h4>
 <p>Чем дальше развился стример, тем больше и сильнее кусаки.</p>
 <p class="price">50 ₽</p>
@@ -175,14 +179,14 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!кусаки</b></p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
-<li>
+<li data-price="20">
 <h4>Минус половина здоровья</h4>
 <p class="price">20 ₽</p>
 <p>Напишите в донате: «урон»</p>
 <p>Или бесплатно в чате: <b>!урон</b></p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
-<li>
+<li data-price="50">
 <h4>Атака плевак</h4>
 <p>Чем дальше развился стример, тем больше и сильнее плеваки.</p>
 <p class="price">50 ₽</p>
@@ -190,7 +194,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!плеваки</b></p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
-<li>
+<li data-price="50">
 <h4>Комбинированная атака</h4>
 <p>Кусаки и плеваки вместе. Чем дальше развился стример, тем они сильнее.</p>
 <p class="price">50 ₽</p>
@@ -198,7 +202,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!атака</b></p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
-<li>
+<li data-price="30">
 <h4>Пожар в лесу</h4>
 <p>Поджигает лес рядом со стримером.</p>
 <p class="price">30 ₽</p>
@@ -206,7 +210,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!пожар</b></p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
-<li>
+<li data-price="100">
 <h4>Землетрясение</h4>
 <p>Трясёт землю и понемногу повреждает почти все постройки вокруг.</p>
 <p class="price">100 ₽</p>
@@ -214,7 +218,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!землетрясение</b></p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
-<li>
+<li data-price="100">
 <h4>Гроза</h4>
 <p>Молнии с Фульгоры бьют рядом со стримером. Куда попала молния, там постройкам конец.</p>
 <p class="price">100 ₽</p>
@@ -222,7 +226,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!гроза</b></p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
-<li>
+<li data-price="300">
 <h4>Ядерный взрыв</h4>
 <p>Прямо туда, где стоит стример.</p>
 <p class="price">300 ₽</p>
@@ -230,7 +234,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!ядерка</b></p>
 <p class="cooldown">Не чаще, чем раз в 5 мин</p>
 </li>
-<li>
+<li data-price="150">
 <h4>Вражеский паукотрон</h4>
 <p>Гонится за стримером и стреляет ракетами. Чем дальше развился стример, тем он сильнее.</p>
 <p class="price">150 ₽</p>
@@ -238,7 +242,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!паукотрон</b></p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
-<li>
+<li data-price="100">
 <h4>Вонючка</h4>
 <p>Рядом появляется непонятное нечто и полминуты выпускает жуткое загрязнение.</p>
 <p class="price">100 ₽</p>
@@ -246,7 +250,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!вонючка</b></p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
-<li>
+<li data-price="30">
 <h4>Кусака-химик</h4>
 <p>Прибегает и кидается в стримера ядовитыми гранатами.</p>
 <p class="price">30 ₽</p>
@@ -254,7 +258,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!химик</b></p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
-<li>
+<li data-price="50">
 <h4>Тормозуха</h4>
 <p>Стример хлебнул тормозухи и минуту еле бегает.</p>
 <p class="price">50 ₽</p>
@@ -262,7 +266,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!тормозуха</b></p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
-<li>
+<li data-price="100">
 <h4>Телепортация</h4>
 <p>Стримера закидывает в случайное место. Секунд тридцать бежать обратно.</p>
 <p class="price">100 ₽</p>
@@ -270,7 +274,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!телепорт</b></p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
-<li>
+<li data-price="30">
 <h4>Бардак</h4>
 <p>Половина инвентаря разлетается по земле и конвейерам.</p>
 <p class="price">30 ₽</p>
@@ -278,7 +282,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!бардак</b></p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
-<li>
+<li data-price="20">
 <h4>Помойка</h4>
 <p>Все свободные карманы забиваются мусором.</p>
 <p class="price">20 ₽</p>
@@ -286,7 +290,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!помойка</b></p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
-<li>
+<li data-price="20">
 <h4>Беляш на вокзале</h4>
 <p>Стример бежит как обычно, а потом беляш внезапно просится наружу. Минус 30% здоровья.</p>
 <p class="price">20 ₽</p>
@@ -294,7 +298,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!беляш</b></p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
-<li>
+<li data-price="100">
 <h4>Квест: бомба</h4>
 <p>Минута, чтобы добежать до бомбы и разобрать её, а по дороге ждут враги. Успел: полное здоровье и сундучок с добычей. Не успел: бомба сама придёт к стримеру.</p>
 <p class="price">100 ₽</p>
@@ -302,7 +306,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!бомба</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="50">
 <h4>Криворукий монтажник</h4>
 <p>От 6 до 10 конвейеров где-то на базе повернулись не туда. Какие именно, стример не узнает: пусть ищет.</p>
 <p class="price">50 ₽</p>
@@ -310,7 +314,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!монтажник</b></p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
-<li>
+<li data-price="100">
 <h4>Квест: рэкет</h4>
 <p>Братва просит ресурсы: 3 минуты, чтобы принести их в сундук. Успел: издевательский приз. Не успел: заберут в 10 раз больше.</p>
 <p class="price">100 ₽</p>
@@ -318,7 +322,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!рэкет</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="100">
 <h4>Квест: вражеская база</h4>
 <p>Недалеко выросла вражеская база. Стример должен уничтожить её вовремя, иначе ударят по его базе. За победу богатая добыча.</p>
 <p class="price">100 ₽</p>
@@ -326,7 +330,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!база</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="100">
 <h4>Квест: эвакуация инженера</h4>
 <p>Инженер застрял вдали от базы. Нужно найти его и довести домой живым через засады. Не довёл: наказание на 10 минут.</p>
 <p class="price">100 ₽</p>
@@ -334,7 +338,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!инженер</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="100">
 <h4>Обеднение ресурсов</h4>
 <p>Месторождения, где стоят буры стримера, теряют 30% оставшейся руды.</p>
 <p class="price">100 ₽</p>
@@ -347,7 +351,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <section id="donation-neutral" role="tabpanel" aria-labelledby="tab-donation-neutral">
 <h3 class="title">Нейтральные</h3>
 <ul>
-<li>
+<li data-price="50">
 <h4>Рыбный апокалипсис</h4>
 <p>С неба падает рыба. Немного попадёт и на конвейеры.</p>
 <p class="price">50 ₽</p>
@@ -355,7 +359,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!рыба</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="200">
 <h4>Стримерский метеоризм</h4>
 <p>У стримера вздутие живота. Лучше не стоять рядом.</p>
 <p class="price">200 ₽</p>
@@ -363,7 +367,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!метеоризм</b></p>
 <p class="cooldown">Не чаще, чем раз в 1 мин</p>
 </li>
-<li>
+<li data-price="100">
 <h4>Будем!</h4>
 <p>Стример минуту бегает как пьяный: быстро, но криво. А если встанет, его тошнит.</p>
 <p class="price">100 ₽</p>
@@ -371,7 +375,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!будем</b></p>
 <p class="cooldown">Не чаще, чем раз в 1 мин</p>
 </li>
-<li>
+<li data-price="100">
 <h4>Казино</h4>
 <p>Колесо крутится над стримером. Половина секторов хорошие, половина плохие. Есть джекпот и есть ядерка.</p>
 <p class="price">100 ₽</p>
@@ -385,6 +389,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <section id="points" role="tabpanel" aria-labelledby="tab-points">
 <h2 class="title">За баллы канала</h2>
 <p class="hint">Нажмите на баллы канала под чатом Twitch, выберите награду с нужной ценой и напишите в ней слово. Если слово не подошло или команда на паузе, баллы вернутся.</p>
+<label class="sorting">Сортировка <select><option value="">Обычный порядок</option><option value="name">По алфавиту</option><option value="1">Сначала дешёвые</option><option value="-1">Сначала дорогие</option></select></label>
 <div class="tabs h3" role="tablist" aria-label="Что делают команды">
 <button role="tab" id="tab-points-good" class="good" data-for="points-good" data-count="14" aria-controls="points-good">Положительные <span>14</span></button>
 <button role="tab" id="tab-points-bad" class="bad" data-for="points-bad" data-count="22" aria-controls="points-bad">Отрицательные <span>22</span></button>
@@ -393,14 +398,14 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <section id="points-good" role="tabpanel" aria-labelledby="tab-points-good">
 <h3 class="title">Положительные</h3>
 <ul>
-<li>
+<li data-price="200">
 <h4>Ускорение на 2 минуты</h4>
 <p class="price">200 баллов</p>
 <p>Напишите в награде: «ускорение»</p>
 <p>Или бесплатно в чате: <b>!ускорение</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="300">
 <h4>Выдать чебурек стримеру</h4>
 <p>Сочный чебурек возвращает половину здоровья.</p>
 <p class="price">300 баллов</p>
@@ -408,7 +413,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!чебурек</b></p>
 <p class="cooldown">Не чаще, чем раз в 30 с</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Стартовый набор</h4>
 <p>Уголь, плиты, печи и буры для начала.</p>
 <p class="price">500 баллов</p>
@@ -416,7 +421,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!старт</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Набор «Логистика»</h4>
 <p>Конвейеры, разделители и манипуляторы.</p>
 <p class="price">500 баллов</p>
@@ -424,7 +429,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!логистика</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Набор «Производство»</h4>
 <p>Сборочные автоматы, буры, печи и опоры.</p>
 <p class="price">500 баллов</p>
@@ -432,7 +437,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!производство</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Набор «Пар»</h4>
 <p>Бойлеры и паровые двигатели.</p>
 <p class="price">500 баллов</p>
@@ -440,7 +445,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!пар</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Набор «Солнце»</h4>
 <p>Солнечные панели и аккумуляторы.</p>
 <p class="price">500 баллов</p>
@@ -448,7 +453,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!солнце</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Набор «Атом»</h4>
 <p>Реактор и всё для ядерной энергии.</p>
 <p class="price">500 баллов</p>
@@ -456,7 +461,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!атом</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Набор «Нефть»</h4>
 <p>Всё, чтобы добывать и перерабатывать нефть.</p>
 <p class="price">500 баллов</p>
@@ -464,7 +469,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!нефть</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Ангел-собутыльник</h4>
 <p>Спускается с небес, обнимает стримера и минуту бережёт: неуязвимость, быстрый бег и подарки с неба.</p>
 <p class="price">500 баллов</p>
@@ -472,7 +477,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!ангел</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Бессмертие</h4>
 <p>Две минуты стример не получает урона.</p>
 <p class="price">500 баллов</p>
@@ -480,7 +485,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!бессмертие</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Турбозавод</h4>
 <p>Две минуты все машины работают вдвое быстрее.</p>
 <p class="price">500 баллов</p>
@@ -488,7 +493,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!турбо</b></p>
 <p class="cooldown">Не чаще, чем раз в 3 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Золотой унитаз</h4>
 <p>Дар шейха ДжонЛутора. Пока стример сидит на нём, вся база работает в 5 раз быстрее.</p>
 <p class="price">500 баллов</p>
@@ -496,7 +501,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!унитаз</b></p>
 <p class="cooldown">Не чаще, чем раз в 3 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Обогащение ресурсов</h4>
 <p>Месторождения, где стоят буры стримера, становятся богаче на 50%.</p>
 <p class="price">500 баллов</p>
@@ -509,7 +514,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <section id="points-bad" role="tabpanel" aria-labelledby="tab-points-bad">
 <h3 class="title">Отрицательные</h3>
 <ul>
-<li>
+<li data-price="500">
 <h4>Атака кусак</h4>
 <p>Чем дальше развился стример, тем больше и сильнее кусаки.</p>
 <p class="price">500 баллов</p>
@@ -518,7 +523,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="400">
 <h4>Минус половина здоровья</h4>
 <p class="price">400 баллов</p>
 <p>Напишите в награде: «урон»</p>
@@ -526,7 +531,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Атака плевак</h4>
 <p>Чем дальше развился стример, тем больше и сильнее плеваки.</p>
 <p class="price">500 баллов</p>
@@ -535,7 +540,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Комбинированная атака</h4>
 <p>Кусаки и плеваки вместе. Чем дальше развился стример, тем они сильнее.</p>
 <p class="price">500 баллов</p>
@@ -544,7 +549,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Пожар в лесу</h4>
 <p>Поджигает лес рядом со стримером.</p>
 <p class="price">500 баллов</p>
@@ -553,7 +558,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Землетрясение</h4>
 <p>Трясёт землю и понемногу повреждает почти все постройки вокруг.</p>
 <p class="price">500 баллов</p>
@@ -562,7 +567,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Гроза</h4>
 <p>Молнии с Фульгоры бьют рядом со стримером. Куда попала молния, там постройкам конец.</p>
 <p class="price">500 баллов</p>
@@ -571,7 +576,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="1000">
 <h4>Ядерный взрыв</h4>
 <p>Прямо туда, где стоит стример.</p>
 <p class="price">1 000 баллов</p>
@@ -580,7 +585,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Не чаще, чем раз в 5 мин</p>
 <p class="cooldown">Одному зрителю: раз в 10 мин</p>
 </li>
-<li>
+<li data-price="700">
 <h4>Вражеский паукотрон</h4>
 <p>Гонится за стримером и стреляет ракетами. Чем дальше развился стример, тем он сильнее.</p>
 <p class="price">700 баллов</p>
@@ -589,7 +594,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="400">
 <h4>Вонючка</h4>
 <p>Рядом появляется непонятное нечто и полминуты выпускает жуткое загрязнение.</p>
 <p class="price">400 баллов</p>
@@ -598,7 +603,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Кусака-химик</h4>
 <p>Прибегает и кидается в стримера ядовитыми гранатами.</p>
 <p class="price">500 баллов</p>
@@ -607,7 +612,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Тормозуха</h4>
 <p>Стример хлебнул тормозухи и минуту еле бегает.</p>
 <p class="price">500 баллов</p>
@@ -616,7 +621,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Телепортация</h4>
 <p>Стримера закидывает в случайное место. Секунд тридцать бежать обратно.</p>
 <p class="price">500 баллов</p>
@@ -625,7 +630,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Бардак</h4>
 <p>Половина инвентаря разлетается по земле и конвейерам.</p>
 <p class="price">500 баллов</p>
@@ -634,7 +639,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Помойка</h4>
 <p>Все свободные карманы забиваются мусором.</p>
 <p class="price">500 баллов</p>
@@ -643,7 +648,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Беляш на вокзале</h4>
 <p>Стример бежит как обычно, а потом беляш внезапно просится наружу. Минус 30% здоровья.</p>
 <p class="price">500 баллов</p>
@@ -652,7 +657,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Квест: бомба</h4>
 <p>Минута, чтобы добежать до бомбы и разобрать её, а по дороге ждут враги. Успел: полное здоровье и сундучок с добычей. Не успел: бомба сама придёт к стримеру.</p>
 <p class="price">500 баллов</p>
@@ -661,7 +666,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 <p class="cooldown">Одному зрителю: раз в 5 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Криворукий монтажник</h4>
 <p>От 6 до 10 конвейеров где-то на базе повернулись не туда. Какие именно, стример не узнает: пусть ищет.</p>
 <p class="price">500 баллов</p>
@@ -670,7 +675,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Квест: рэкет</h4>
 <p>Братва просит ресурсы: 3 минуты, чтобы принести их в сундук. Успел: издевательский приз. Не успел: заберут в 10 раз больше.</p>
 <p class="price">500 баллов</p>
@@ -679,7 +684,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 <p class="cooldown">Одному зрителю: раз в 5 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Квест: вражеская база</h4>
 <p>Недалеко выросла вражеская база. Стример должен уничтожить её вовремя, иначе ударят по его базе. За победу богатая добыча.</p>
 <p class="price">500 баллов</p>
@@ -688,7 +693,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 <p class="cooldown">Одному зрителю: раз в 5 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Квест: эвакуация инженера</h4>
 <p>Инженер застрял вдали от базы. Нужно найти его и довести домой живым через засады. Не довёл: наказание на 10 минут.</p>
 <p class="price">500 баллов</p>
@@ -697,7 +702,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 <p class="cooldown">Одному зрителю: раз в 5 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Обеднение ресурсов</h4>
 <p>Месторождения, где стоят буры стримера, теряют 30% оставшейся руды.</p>
 <p class="price">500 баллов</p>
@@ -711,7 +716,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <section id="points-neutral" role="tabpanel" aria-labelledby="tab-points-neutral">
 <h3 class="title">Нейтральные</h3>
 <ul>
-<li>
+<li data-price="500">
 <h4>Рыбный апокалипсис</h4>
 <p>С неба падает рыба. Немного попадёт и на конвейеры.</p>
 <p class="price">500 баллов</p>
@@ -719,7 +724,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!рыба</b></p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Стримерский метеоризм</h4>
 <p>У стримера вздутие живота. Лучше не стоять рядом.</p>
 <p class="price">500 баллов</p>
@@ -727,7 +732,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!метеоризм</b></p>
 <p class="cooldown">Не чаще, чем раз в 1 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Будем!</h4>
 <p>Стример минуту бегает как пьяный: быстро, но криво. А если встанет, его тошнит.</p>
 <p class="price">500 баллов</p>
@@ -735,7 +740,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Или бесплатно в чате: <b>!будем</b></p>
 <p class="cooldown">Не чаще, чем раз в 1 мин</p>
 </li>
-<li>
+<li data-price="500">
 <h4>Казино</h4>
 <p>Колесо крутится над стримером. Половина секторов хорошие, половина плохие. Есть джекпот и есть ядерка.</p>
 <p class="price">500 баллов</p>
@@ -749,6 +754,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <section id="chat" role="tabpanel" aria-labelledby="tab-chat">
 <h2 class="title">В чате</h2>
 <p class="hint">Напишите слово в чат Twitch. Это бесплатно.</p>
+<label class="sorting">Сортировка <select><option value="">Обычный порядок</option><option value="name">По алфавиту</option></select></label>
 <div class="tabs h3" role="tablist" aria-label="Что делают команды">
 <button role="tab" id="tab-chat-good" class="good" data-for="chat-good" data-count="14" aria-controls="chat-good">Положительные <span>14</span></button>
 <button role="tab" id="tab-chat-bad" class="bad" data-for="chat-bad" data-count="22" aria-controls="chat-bad">Отрицательные <span>22</span></button>
@@ -757,84 +763,84 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <section id="chat-good" role="tabpanel" aria-labelledby="tab-chat-good">
 <h3 class="title">Положительные</h3>
 <ul>
-<li>
+<li data-price="0">
 <h4>Ускорение на 2 минуты</h4>
 <p class="price">!ускорение</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Выдать чебурек стримеру</h4>
 <p>Сочный чебурек возвращает половину здоровья.</p>
 <p class="price">!чебурек</p>
 <p class="cooldown">Не чаще, чем раз в 30 с</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Стартовый набор</h4>
 <p>Уголь, плиты, печи и буры для начала.</p>
 <p class="price">!старт</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Набор «Логистика»</h4>
 <p>Конвейеры, разделители и манипуляторы.</p>
 <p class="price">!логистика</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Набор «Производство»</h4>
 <p>Сборочные автоматы, буры, печи и опоры.</p>
 <p class="price">!производство</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Набор «Пар»</h4>
 <p>Бойлеры и паровые двигатели.</p>
 <p class="price">!пар</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Набор «Солнце»</h4>
 <p>Солнечные панели и аккумуляторы.</p>
 <p class="price">!солнце</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Набор «Атом»</h4>
 <p>Реактор и всё для ядерной энергии.</p>
 <p class="price">!атом</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Набор «Нефть»</h4>
 <p>Всё, чтобы добывать и перерабатывать нефть.</p>
 <p class="price">!нефть</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Ангел-собутыльник</h4>
 <p>Спускается с небес, обнимает стримера и минуту бережёт: неуязвимость, быстрый бег и подарки с неба.</p>
 <p class="price">!ангел</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Бессмертие</h4>
 <p>Две минуты стример не получает урона.</p>
 <p class="price">!бессмертие</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Турбозавод</h4>
 <p>Две минуты все машины работают вдвое быстрее.</p>
 <p class="price">!турбо</p>
 <p class="cooldown">Не чаще, чем раз в 3 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Золотой унитаз</h4>
 <p>Дар шейха ДжонЛутора. Пока стример сидит на нём, вся база работает в 5 раз быстрее.</p>
 <p class="price">!унитаз</p>
 <p class="cooldown">Не чаще, чем раз в 3 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Обогащение ресурсов</h4>
 <p>Месторождения, где стоят буры стримера, становятся богаче на 50%.</p>
 <p class="price">!обогащение</p>
@@ -845,153 +851,153 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <section id="chat-bad" role="tabpanel" aria-labelledby="tab-chat-bad">
 <h3 class="title">Отрицательные</h3>
 <ul>
-<li>
+<li data-price="0">
 <h4>Атака кусак</h4>
 <p>Чем дальше развился стример, тем больше и сильнее кусаки.</p>
 <p class="price">!кусаки</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Минус половина здоровья</h4>
 <p class="price">!урон</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Атака плевак</h4>
 <p>Чем дальше развился стример, тем больше и сильнее плеваки.</p>
 <p class="price">!плеваки</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Комбинированная атака</h4>
 <p>Кусаки и плеваки вместе. Чем дальше развился стример, тем они сильнее.</p>
 <p class="price">!атака</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Пожар в лесу</h4>
 <p>Поджигает лес рядом со стримером.</p>
 <p class="price">!пожар</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Землетрясение</h4>
 <p>Трясёт землю и понемногу повреждает почти все постройки вокруг.</p>
 <p class="price">!землетрясение</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Гроза</h4>
 <p>Молнии с Фульгоры бьют рядом со стримером. Куда попала молния, там постройкам конец.</p>
 <p class="price">!гроза</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Ядерный взрыв</h4>
 <p>Прямо туда, где стоит стример.</p>
 <p class="price">!ядерка</p>
 <p class="cooldown">Не чаще, чем раз в 5 мин</p>
 <p class="cooldown">Одному зрителю: раз в 10 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Вражеский паукотрон</h4>
 <p>Гонится за стримером и стреляет ракетами. Чем дальше развился стример, тем он сильнее.</p>
 <p class="price">!паукотрон</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Вонючка</h4>
 <p>Рядом появляется непонятное нечто и полминуты выпускает жуткое загрязнение.</p>
 <p class="price">!вонючка</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Кусака-химик</h4>
 <p>Прибегает и кидается в стримера ядовитыми гранатами.</p>
 <p class="price">!химик</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Тормозуха</h4>
 <p>Стример хлебнул тормозухи и минуту еле бегает.</p>
 <p class="price">!тормозуха</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Телепортация</h4>
 <p>Стримера закидывает в случайное место. Секунд тридцать бежать обратно.</p>
 <p class="price">!телепорт</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Бардак</h4>
 <p>Половина инвентаря разлетается по земле и конвейерам.</p>
 <p class="price">!бардак</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Помойка</h4>
 <p>Все свободные карманы забиваются мусором.</p>
 <p class="price">!помойка</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Беляш на вокзале</h4>
 <p>Стример бежит как обычно, а потом беляш внезапно просится наружу. Минус 30% здоровья.</p>
 <p class="price">!беляш</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Квест: бомба</h4>
 <p>Минута, чтобы добежать до бомбы и разобрать её, а по дороге ждут враги. Успел: полное здоровье и сундучок с добычей. Не успел: бомба сама придёт к стримеру.</p>
 <p class="price">!бомба</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 <p class="cooldown">Одному зрителю: раз в 5 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Криворукий монтажник</h4>
 <p>От 6 до 10 конвейеров где-то на базе повернулись не туда. Какие именно, стример не узнает: пусть ищет.</p>
 <p class="price">!монтажник</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Квест: рэкет</h4>
 <p>Братва просит ресурсы: 3 минуты, чтобы принести их в сундук. Успел: издевательский приз. Не успел: заберут в 10 раз больше.</p>
 <p class="price">!рэкет</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 <p class="cooldown">Одному зрителю: раз в 5 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Квест: вражеская база</h4>
 <p>Недалеко выросла вражеская база. Стример должен уничтожить её вовремя, иначе ударят по его базе. За победу богатая добыча.</p>
 <p class="price">!база</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 <p class="cooldown">Одному зрителю: раз в 5 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Квест: эвакуация инженера</h4>
 <p>Инженер застрял вдали от базы. Нужно найти его и довести домой живым через засады. Не довёл: наказание на 10 минут.</p>
 <p class="price">!инженер</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 <p class="cooldown">Одному зрителю: раз в 5 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Обеднение ресурсов</h4>
 <p>Месторождения, где стоят буры стримера, теряют 30% оставшейся руды.</p>
 <p class="price">!обеднение</p>
@@ -1003,25 +1009,25 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <section id="chat-neutral" role="tabpanel" aria-labelledby="tab-chat-neutral">
 <h3 class="title">Нейтральные</h3>
 <ul>
-<li>
+<li data-price="0">
 <h4>Рыбный апокалипсис</h4>
 <p>С неба падает рыба. Немного попадёт и на конвейеры.</p>
 <p class="price">!рыба</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Стримерский метеоризм</h4>
 <p>У стримера вздутие живота. Лучше не стоять рядом.</p>
 <p class="price">!метеоризм</p>
 <p class="cooldown">Не чаще, чем раз в 1 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Будем!</h4>
 <p>Стример минуту бегает как пьяный: быстро, но криво. А если встанет, его тошнит.</p>
 <p class="price">!будем</p>
 <p class="cooldown">Не чаще, чем раз в 1 мин</p>
 </li>
-<li>
+<li data-price="0">
 <h4>Казино</h4>
 <p>Колесо крутится над стримером. Половина секторов хорошие, половина плохие. Есть джекпот и есть ядерка.</p>
 <p class="price">!казино</p>
@@ -1057,6 +1063,15 @@ for (const list of document.querySelectorAll('[role=tablist]')) {
   });
   show(fromAddress() || tabs.find((t) => t.dataset.count !== '0') || tabs[0]);
   addEventListener('hashchange', () => { const tab = fromAddress(); if (tab) show(tab); });
+}
+const name = (card) => card.querySelector('h4').textContent;
+const byName = (a, b) => name(a).localeCompare(name(b), 'ru');
+for (const sort of document.querySelectorAll('.sorting select')) {
+  const lists = [...sort.closest('section').querySelectorAll('ul')].map((ul) => [ul, [...ul.children]]);
+  sort.onchange = () => {
+    const order = sort.value === 'name' ? byName : (a, b) => sort.value * (a.dataset.price - b.dataset.price) || byName(a, b);
+    for (const [ul, cards] of lists) ul.append(...(sort.value ? [...cards].sort(order) : cards));
+  };
 }
 </script>
 </html>
