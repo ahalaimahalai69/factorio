@@ -761,13 +761,15 @@ const nick = document.getElementById('nick');
 if (nick) {
   const viewers = JSON.parse(document.getElementById('viewers').textContent);
   const line = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+  // Spaces and signs do not matter: people rarely remember them.
+  const plain = (name) => name.toLowerCase().replaceAll('ё', 'е').replace(/[ @_.-]/g, '') || name.trim();
   nick.oninput = () => {
-    const text = nick.value.trim().replace(/^@/, '').toLowerCase();
+    const text = plain(nick.value);
     const found = document.getElementById('found');
     if (!text) return found.replaceChildren();
-    const rank = (v) => (v.name.toLowerCase() === text ? 0 : 1);
-    const matches = viewers.filter((v) => v.name.toLowerCase().includes(text)).sort((a, b) => rank(a) - rank(b)).slice(0, 5);
-    if (!matches.length) return found.replaceChildren(line('p', 'Такого ника в статистике пока нет.'));
+    const rank = (v) => (plain(v.name) === text ? 0 : 1);
+    const matches = viewers.filter((v) => plain(v.name).includes(text)).sort((a, b) => rank(a) - rank(b)).slice(0, 5);
+    if (!matches.length) return found.replaceChildren(line('p', 'Такого ника в статистике пока нет. Проверьте, как он пишется.'));
     found.replaceChildren(...matches.map((v) => {
       const card = document.createElement('article');
       card.append(line('h4', v.name),
