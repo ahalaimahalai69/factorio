@@ -49,7 +49,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <div class="bar"><div class="tabs h2" role="tablist" aria-label="Как запустить команду">
 <button role="tab" id="tab-donation" class="" data-for="donation" data-count="40" aria-controls="donation">За донаты <span>40</span></button>
 <button role="tab" id="tab-points" class="" data-for="points" data-count="37" aria-controls="points">За баллы канала <span>37</span></button>
-<button role="tab" id="tab-chat" class="" data-for="chat" data-count="26" aria-controls="chat">В чате <span>26</span></button>
+<button role="tab" id="tab-chat" class="" data-for="chat" data-count="23" aria-controls="chat">В чате <span>23</span></button>
 </div></div>
 <section id="donation" role="tabpanel" aria-labelledby="tab-donation">
 <h2 class="title">За донаты</h2>
@@ -240,7 +240,6 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Рядом появляется непонятное нечто и полминуты выпускает жуткое загрязнение.</p>
 <p class="price">100 ₽</p>
 <p>Напишите в донате: «вонючка»</p>
-<p>Или бесплатно в чате: <b>!вонючка</b></p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
 <li data-price="30">
@@ -248,7 +247,6 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Прибегает и кидается в стримера ядовитыми гранатами.</p>
 <p class="price">30 ₽</p>
 <p>Напишите в донате: «химик»</p>
-<p>Или бесплатно в чате: <b>!химик</b></p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
 <li data-price="50">
@@ -264,7 +262,6 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Стримера закидывает в случайное место. Секунд тридцать бежать обратно.</p>
 <p class="price">100 ₽</p>
 <p>Напишите в донате: «телепорт»</p>
-<p>Или бесплатно в чате: <b>!телепорт</b></p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
 <li data-price="30">
@@ -555,7 +552,6 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Рядом появляется непонятное нечто и полминуты выпускает жуткое загрязнение.</p>
 <p class="price">2 000 баллов</p>
 <p>Напишите в награде: «вонючка»</p>
-<p>Или бесплатно в чате: <b>!вонючка</b></p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
@@ -564,7 +560,6 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Прибегает и кидается в стримера ядовитыми гранатами.</p>
 <p class="price">600 баллов</p>
 <p>Напишите в награде: «химик»</p>
-<p>Или бесплатно в чате: <b>!химик</b></p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
@@ -582,7 +577,6 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p>Стримера закидывает в случайное место. Секунд тридцать бежать обратно.</p>
 <p class="price">4 000 баллов</p>
 <p>Напишите в награде: «телепорт»</p>
-<p>Или бесплатно в чате: <b>!телепорт</b></p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
@@ -712,7 +706,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="hint">Напишите слово в чат Twitch. Это бесплатно.</p>
 <div class="bar"><div class="tabs h3" role="tablist" aria-label="Что делают команды">
 <button role="tab" id="tab-chat-good" class="good" data-for="chat-good" data-count="4" aria-controls="chat-good">Положительные <span>4</span></button>
-<button role="tab" id="tab-chat-bad" class="bad" data-for="chat-bad" data-count="18" aria-controls="chat-bad">Отрицательные <span>18</span></button>
+<button role="tab" id="tab-chat-bad" class="bad" data-for="chat-bad" data-count="15" aria-controls="chat-bad">Отрицательные <span>15</span></button>
 <button role="tab" id="tab-chat-neutral" class="neutral" data-for="chat-neutral" data-count="4" aria-controls="chat-neutral">Нейтральные <span>4</span></button>
 </div><div class="sorting" role="group" aria-label="Сортировка"><button type="button" data-sort="" aria-label="Обычный порядок" aria-pressed="true"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="3" rx="1"/><rect x="1" y="7.5" width="16" height="3" rx="1"/><rect x="1" y="13" width="16" height="3" rx="1"/></svg></button><button type="button" data-sort="name" aria-label="По алфавиту, от А до Я" aria-pressed="false">Ая</button></div></div>
 <section id="chat-good" role="tabpanel" aria-labelledby="tab-chat-good">
@@ -781,30 +775,9 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
 <li data-price="0">
-<h4>Вонючка</h4>
-<p>Рядом появляется непонятное нечто и полминуты выпускает жуткое загрязнение.</p>
-<p class="price">!вонючка</p>
-<p class="cooldown">Не чаще, чем раз в 20 с</p>
-<p class="cooldown">Одному зрителю: раз в 2 мин</p>
-</li>
-<li data-price="0">
-<h4>Кусака-химик</h4>
-<p>Прибегает и кидается в стримера ядовитыми гранатами.</p>
-<p class="price">!химик</p>
-<p class="cooldown">Не чаще, чем раз в 20 с</p>
-<p class="cooldown">Одному зрителю: раз в 2 мин</p>
-</li>
-<li data-price="0">
 <h4>Тормозуха</h4>
 <p>Стример хлебнул тормозухи и минуту еле бегает.</p>
 <p class="price">!тормозуха</p>
-<p class="cooldown">Не чаще, чем раз в 20 с</p>
-<p class="cooldown">Одному зрителю: раз в 2 мин</p>
-</li>
-<li data-price="0">
-<h4>Телепортация</h4>
-<p>Стримера закидывает в случайное место. Секунд тридцать бежать обратно.</p>
-<p class="price">!телепорт</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
