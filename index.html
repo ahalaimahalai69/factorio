@@ -189,15 +189,15 @@ update();
 <p>Эти команды сразу срабатывают в Factorio на стриме.</p>
 </header>
 <div class="bar"><div class="tabs h2" role="tablist" aria-label="Как запустить команду">
-<button role="tab" id="tab-donation" class="" data-for="donation" data-count="40" aria-controls="donation">За донаты <span>40</span></button>
-<button role="tab" id="tab-points" class="" data-for="points" data-count="37" aria-controls="points">За баллы канала <span>37</span></button>
+<button role="tab" id="tab-donation" class="" data-for="donation" data-count="41" aria-controls="donation">За донаты <span>41</span></button>
+<button role="tab" id="tab-points" class="" data-for="points" data-count="38" aria-controls="points">За баллы канала <span>38</span></button>
 <button role="tab" id="tab-stats" class="" data-for="stats" data-count="27" aria-controls="stats">Статистика <span>27</span></button>
 </div></div>
 <section id="donation" role="tabpanel" aria-labelledby="tab-donation">
 <h2 class="title">За донаты</h2>
 <p class="hint"><strong>Отправьте ровно указанную сумму и напишите в тексте доната слово команды.</strong> С другой суммой или без слова команда не сработает, а донат вернуть нельзя.</p>
 <div class="bar"><div class="tabs h3" role="tablist" aria-label="Что делают команды">
-<button role="tab" id="tab-donation-good" class="good" data-for="donation-good" data-count="14" aria-controls="donation-good">Положительные <span>14</span></button>
+<button role="tab" id="tab-donation-good" class="good" data-for="donation-good" data-count="15" aria-controls="donation-good">Положительные <span>15</span></button>
 <button role="tab" id="tab-donation-bad" class="bad" data-for="donation-bad" data-count="22" aria-controls="donation-bad">Отрицательные <span>22</span></button>
 <button role="tab" id="tab-donation-neutral" class="neutral" data-for="donation-neutral" data-count="4" aria-controls="donation-neutral">Нейтральные <span>4</span></button>
 </div><div class="sorting" role="group" aria-label="Сортировка"><button type="button" data-sort="" aria-label="Обычный порядок" aria-pressed="true"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="3" rx="1"/><rect x="1" y="7.5" width="16" height="3" rx="1"/><rect x="1" y="13" width="16" height="3" rx="1"/></svg></button><button type="button" data-sort="name" aria-label="По алфавиту, от А до Я" aria-pressed="false">Ая</button><button type="button" data-sort="up" aria-label="Сначала дешёвые" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="5" height="3" rx="1"/><rect x="1" y="7.5" width="10" height="3" rx="1"/><rect x="1" y="13" width="16" height="3" rx="1"/></svg></button><button type="button" data-sort="down" aria-label="Сначала дорогие" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="3" rx="1"/><rect x="1" y="7.5" width="10" height="3" rx="1"/><rect x="1" y="13" width="5" height="3" rx="1"/></svg></button></div></div>
@@ -300,6 +300,13 @@ update();
 <p class="price">100 ₽</p>
 <p>Напишите в донате: «обогащение»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
+</li>
+<li data-price="200">
+<div class="head"><div class="slot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 37.5q24-3 48 0V48H0z" fill="var(--ground)"/><g fill="var(--front)"><g transform="translate(8 8)"><g transform="translate(12.5 31) scale(0.42)"><path d="M-30 0q-6-24 14-30Q14-42 34-20q8 10 6 20h-6l-5-8-6 8h-7l-4-8-6 8h-8l-4-8-7 8z"/><path d="M30-22l22-6-12 12z"/><path d="M-10-30l4-14 8 11M6-34l7-12 6 14"/><circle class="eye" cx="27" cy="-19" r="2.6" fill="#ff4a3d"/></g><path d="M17 12c-4-3-6-5-6-7.5a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 2.5-2 4.5-6 7.5z" fill="#ff5a4a"/><path d="M20.5 21.5q-1.5 4 .5 7.5" fill="none" stroke="var(--window)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg></div><h4>Питомец</h4></div>
+<p>Мирный кусака с вашим ником бегает за стримером, пока не погибнет. У каждого зрителя один, повторный заказ лечит его и подращивает.</p>
+<p class="price">200 ₽</p>
+<p>Напишите в донате: «питомец»</p>
+<p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
 </ul>
 </section>
@@ -475,7 +482,7 @@ update();
 <div class="head"><div class="slot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 37.5q24-3 48 0V48H0z" fill="var(--ground)"/><g fill="var(--front)"><g transform="translate(8 8)"><circle cx="9" cy="19" r="8"/><circle cx="20" cy="13" r="8.5"/><circle cx="23" cy="23" r="7"/><circle cx="14" cy="24" r="6"/><path d="M5 19q3-4 6-1t6-1M14 11q3-4 6-1t6-1M16 24q3-3 5-1t5-1" fill="none" stroke="#a6e04a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg></div><h4>Стримерский метеоризм</h4></div>
 <p>У стримера вздутие живота. Лучше не стоять рядом.</p>
 <p class="price">200 ₽</p>
-<p>Текст доната любой</p>
+<p>Напишите в донате: «метеоризм»</p>
 <p class="cooldown">Не чаще, чем раз в 1 мин</p>
 </li>
 <li data-price="100">
@@ -499,7 +506,7 @@ update();
 <h2 class="title">За баллы канала</h2>
 <p class="hint">Нажмите на баллы канала под чатом Twitch, выберите награду с нужной ценой и напишите в ней слово. Если слово не подошло или команда на паузе, баллы вернутся.</p>
 <div class="bar"><div class="tabs h3" role="tablist" aria-label="Что делают команды">
-<button role="tab" id="tab-points-good" class="good" data-for="points-good" data-count="12" aria-controls="points-good">Положительные <span>12</span></button>
+<button role="tab" id="tab-points-good" class="good" data-for="points-good" data-count="13" aria-controls="points-good">Положительные <span>13</span></button>
 <button role="tab" id="tab-points-bad" class="bad" data-for="points-bad" data-count="21" aria-controls="points-bad">Отрицательные <span>21</span></button>
 <button role="tab" id="tab-points-neutral" class="neutral" data-for="points-neutral" data-count="4" aria-controls="points-neutral">Нейтральные <span>4</span></button>
 </div><div class="sorting" role="group" aria-label="Сортировка"><button type="button" data-sort="" aria-label="Обычный порядок" aria-pressed="true"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="3" rx="1"/><rect x="1" y="7.5" width="16" height="3" rx="1"/><rect x="1" y="13" width="16" height="3" rx="1"/></svg></button><button type="button" data-sort="name" aria-label="По алфавиту, от А до Я" aria-pressed="false">Ая</button><button type="button" data-sort="up" aria-label="Сначала дешёвые" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="5" height="3" rx="1"/><rect x="1" y="7.5" width="10" height="3" rx="1"/><rect x="1" y="13" width="16" height="3" rx="1"/></svg></button><button type="button" data-sort="down" aria-label="Сначала дорогие" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="3" rx="1"/><rect x="1" y="7.5" width="10" height="3" rx="1"/><rect x="1" y="13" width="5" height="3" rx="1"/></svg></button></div></div>
@@ -588,6 +595,13 @@ update();
 <p class="price">2 000 баллов</p>
 <p>Напишите в награде: «обогащение»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
+</li>
+<li data-price="4000">
+<div class="head"><div class="slot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 37.5q24-3 48 0V48H0z" fill="var(--ground)"/><g fill="var(--front)"><g transform="translate(8 8)"><g transform="translate(12.5 31) scale(0.42)"><path d="M-30 0q-6-24 14-30Q14-42 34-20q8 10 6 20h-6l-5-8-6 8h-7l-4-8-6 8h-8l-4-8-7 8z"/><path d="M30-22l22-6-12 12z"/><path d="M-10-30l4-14 8 11M6-34l7-12 6 14"/><circle class="eye" cx="27" cy="-19" r="2.6" fill="#ff4a3d"/></g><path d="M17 12c-4-3-6-5-6-7.5a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 2.5-2 4.5-6 7.5z" fill="#ff5a4a"/><path d="M20.5 21.5q-1.5 4 .5 7.5" fill="none" stroke="var(--window)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg></div><h4>Питомец</h4></div>
+<p>Мирный кусака с вашим ником бегает за стримером, пока не погибнет. У каждого зрителя один, повторный заказ лечит его и подращивает.</p>
+<p class="price">4 000 баллов</p>
+<p>Напишите в награде: «питомец»</p>
+<p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
 </ul>
 </section>
