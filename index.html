@@ -41,6 +41,23 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 .tabbed .sorting { display: flex; }
 .price { margin-top: auto; color: #ffb950; font-size: 20px; font-weight: 600; }
 .cooldown { color: #bbb; font-size: 14px; }
+.tabbed .stats { margin-top: 24px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+.stats section { padding: 18px; border-radius: 8px; background: #313031; }
+.stats h3 { margin: 0 0 12px; font-size: 18px; }
+.stats ol, .stats ul { display: block; margin: 0; padding: 0; list-style: none; }
+.stats li { display: flex; flex-direction: row; justify-content: space-between; gap: 12px; padding: 6px 0; border-radius: 0; background: none; }
+.stats li span { min-width: 0; }
+.stats .shares li { justify-content: flex-start; gap: 6px; }
+.stats .bad { color: #ff8a80; }
+.stats .good { color: #7fd67f; }
+.search { display: none; }
+.tabbed .search { display: block; }
+.search label { display: block; margin-bottom: 6px; }
+.search input { width: 100%; max-width: 420px; padding: 10px 12px; border: 1px solid #666; border-radius: 6px; background: #1e1d1e; color: #eee; font: inherit; }
+#found { display: grid; gap: 12px; }
+#found > * { margin-top: 12px; overflow-wrap: anywhere; }
+#found article { padding: 16px 18px; border-radius: 8px; background: #313031; }
 </style>
 <header>
 <h1>Вмешайтесь в игру</h1>
@@ -49,6 +66,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <div class="bar"><div class="tabs h2" role="tablist" aria-label="Как запустить команду">
 <button role="tab" id="tab-donation" class="" data-for="donation" data-count="40" aria-controls="donation">За донаты <span>40</span></button>
 <button role="tab" id="tab-points" class="" data-for="points" data-count="37" aria-controls="points">За баллы канала <span>37</span></button>
+<button role="tab" id="tab-stats" class="" data-for="stats" data-count="0" aria-controls="stats">Статистика <span>0</span></button>
 </div></div>
 <section id="donation" role="tabpanel" aria-labelledby="tab-donation">
 <h2 class="title">За донаты</h2>
@@ -654,6 +672,10 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 </ul>
 </section>
 </section>
+<section id="stats" role="tabpanel" aria-labelledby="tab-stats">
+<h2 class="title">Статистика</h2>
+<p class="hint">Пока никто ничего не заказал. Станьте первым!</p>
+</section>
 <script>
 document.body.classList.add('tabbed');
 for (const list of document.querySelectorAll('[role=tablist]')) {
@@ -692,6 +714,28 @@ for (const sorting of document.querySelectorAll('.sorting')) {
     const sign = sort === 'up' ? 1 : -1;
     const order = sort === 'name' ? byName : (a, b) => sign * (a.dataset.price - b.dataset.price) || byName(a, b);
     for (const [ul, cards] of lists) ul.append(...(sort ? [...cards].sort(order) : cards));
+  };
+}
+
+const nick = document.getElementById('nick');
+if (nick) {
+  const viewers = JSON.parse(document.getElementById('viewers').textContent);
+  const line = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+  nick.oninput = () => {
+    const text = nick.value.trim().replace(/^@/, '').toLowerCase();
+    const found = document.getElementById('found');
+    if (!text) return found.replaceChildren();
+    const rank = (v) => (v.name.toLowerCase() === text ? 0 : 1);
+    const matches = viewers.filter((v) => v.name.toLowerCase().includes(text)).sort((a, b) => rank(a) - rank(b)).slice(0, 5);
+    if (!matches.length) return found.replaceChildren(line('p', 'Такого ника в статистике пока нет.'));
+    found.replaceChildren(...matches.map((v) => {
+      const card = document.createElement('article');
+      card.append(line('h4', v.name),
+        line('p', 'Вредных команд: ' + v.bad + ', полезных: ' + v.good + ', нейтральных: ' + v.neutral),
+        line('p', 'За донаты: ' + v.donation + ', за баллы: ' + v.points + ', в чате: ' + v.chat),
+        line('p', v.commands.map(([title, count]) => title + ' × ' + count).join(', ')));
+      return card;
+    }));
   };
 }
 </script>
