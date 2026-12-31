@@ -58,7 +58,132 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 #found { display: grid; gap: 12px; }
 #found > * { margin-top: 12px; overflow-wrap: anywhere; }
 #found article { padding: 16px 18px; border-radius: 8px; background: #313031; }
+:root { color-scheme: dark; --ground: #472636; --sky1: #1b1830; --sky2: #5a2c49; --sky3: #c2543f; --sky4: #ffae5a; --stars: #ffe9d0; --sun: #ffd98a; --hills: #8d3d42; --trail: #ffd9b0; --far: #4a2438; --near: #170f18; --detail: #3a2530; --window: #ffc46b; --smoke: #6a4a55; --solar: #c9604a; --page: #0f0a11; --text: #fbeee3; --soft: #dcc9c0; --lead: #ffe3c8; --faint: #b9a39d; --strong: #fff4e6; --accent: #ffb36b; --button: #2a1d2b; --button-hover: #43293c; --card: #1f1520; --card-hover: #2f1e2d; --line: #38263a; --border: #6b4a60; --slot: #4a3246; --slot-good: #3d5b46; --slot-bad: #74373c; --neutral: #e8d9cf; --front: #0f0a11; --fire: #ffd98a; --glow: rgb(27 24 48 / .8); --good: #8fdc8a; --bad: #ff8a7a; }
+@media (prefers-color-scheme: light) { :root:not([data-theme=dark]) { color-scheme: light; --ground: #ecccb4; --sky1: #a9d3f0; --sky2: #e6d9e8; --sky3: #ffcfa8; --sky4: #ffe9c4; --stars: transparent; --sun: #ffc94f; --hills: #f0b9a0; --trail: #ffffff; --far: #c08f98; --near: #6e4a62; --detail: #4d3145; --window: #ffe3a0; --smoke: #ffffff; --solar: #f0b9a0; --page: #fbf2ea; --text: #3a2733; --soft: #5d4753; --lead: #4c2a40; --faint: #75606a; --strong: #351a2c; --accent: #a84300; --button: #f0dccf; --button-hover: #e3c5b3; --card: #ffffff; --card-hover: #fff0e2; --line: #eeddd2; --border: #a98797; --slot: #e8d6e0; --slot-good: #cde8cd; --slot-bad: #f7cdc6; --neutral: #c9b0bd; --front: #4d3145; --fire: #ff9a4a; --glow: rgb(255 255 255 / .8); --good: #2a7038; --bad: #b5301a; } }
+:root[data-theme=light] { color-scheme: light; --ground: #ecccb4; --sky1: #a9d3f0; --sky2: #e6d9e8; --sky3: #ffcfa8; --sky4: #ffe9c4; --stars: transparent; --sun: #ffc94f; --hills: #f0b9a0; --trail: #ffffff; --far: #c08f98; --near: #6e4a62; --detail: #4d3145; --window: #ffe3a0; --smoke: #ffffff; --solar: #f0b9a0; --page: #fbf2ea; --text: #3a2733; --soft: #5d4753; --lead: #4c2a40; --faint: #75606a; --strong: #351a2c; --accent: #a84300; --button: #f0dccf; --button-hover: #e3c5b3; --card: #ffffff; --card-hover: #fff0e2; --line: #eeddd2; --border: #a98797; --slot: #e8d6e0; --slot-good: #cde8cd; --slot-bad: #f7cdc6; --neutral: #c9b0bd; --front: #4d3145; --fire: #ff9a4a; --glow: rgb(255 255 255 / .8); --good: #2a7038; --bad: #b5301a; }
+html { background: var(--page); }
+body { position: relative; max-width: 1080px; padding: 0 20px 56px; background: none; color: var(--text); overflow-x: hidden; }
+p { color: var(--soft); }
+.scene { position: absolute; z-index: -1; top: 0; left: 50%; width: 100vw; height: 440px; margin-left: -50vw; }
+.scene svg { display: block; width: 100%; height: 100%; }
+.scene::after { content: ''; position: absolute; inset: auto 0 -1px; height: 24px; background: linear-gradient(transparent, var(--page)); }
+.smoke { animation: smoke 7s ease-out infinite; }
+@keyframes smoke { from { transform: none; opacity: .75; } to { transform: translate(46px, -70px) scale(1.9); opacity: 0; } }
+.turn { animation: turn 7s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.lamp { animation: lamp 2s steps(2, jump-none) infinite; }
+@keyframes lamp { to { opacity: .15; } }
+.eye { animation: eye 5s infinite; }
+@keyframes eye { 0%, 92%, 100% { opacity: 1; } 95% { opacity: 0; } }
+.laser { animation: laser 3.5s infinite; }
+@keyframes laser { 0%, 84% { opacity: 0; } 86%, 92% { opacity: 1; } 94%, 100% { opacity: 0; } }
+.fire { animation: fire .18s infinite alternate; }
+@keyframes fire { to { transform: scaleY(1.35); } }
+.rocket { animation: rocket 9s ease-in-out infinite alternate; }
+@keyframes rocket { to { transform: translate(-7px, -22px); } }
+@media (prefers-reduced-motion: reduce) { .scene * { animation: none !important; } .laser { opacity: 0; } }
+
+header { height: 440px; margin: 0 0 20px; padding-top: 56px; text-align: center; }
+h1 { font-size: 52px; font-weight: 800; line-height: 1.1; letter-spacing: -.5px; color: var(--strong); text-shadow: 0 2px 18px var(--glow); }
+header p { font-size: 19px; color: var(--lead); text-shadow: 0 1px 8px var(--glow); }
+
+body > .bar { justify-content: center; margin-bottom: 24px; }
+[role=tab], .sorting button { border-radius: 999px; background: var(--button); color: var(--text); }
+[role=tab]:hover, .sorting button:hover { background: var(--button-hover); color: var(--strong); }
+.h2 [role=tab] { padding: 12px 22px; }
+[role=tab][aria-selected=true], .sorting [aria-pressed=true], .sorting [aria-pressed=true]:hover { background: #ff9a4a; color: #22121a; }
+.h3 [aria-selected=true].good { background: #8fdc8a; }
+.h3 [aria-selected=true].bad { background: #ff8a7a; }
+.h3 [aria-selected=true].neutral { background: var(--neutral); }
+.sorting button::after { background: var(--button-hover); color: var(--text); }
+.theme { display: none; position: absolute; top: 16px; right: calc(50% - 50vw + 28px); gap: 4px; }
+.tabbed .theme { display: flex; }
+.theme button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 999px; background: var(--button); color: var(--text); cursor: pointer; }
+.theme button:hover { background: var(--button-hover); }
+.theme [aria-pressed=true], .theme [aria-pressed=true]:hover { background: #ff9a4a; color: #22121a; }
+.theme svg { width: 22px; height: 22px; }
+:focus-visible { outline-color: var(--accent); }
+.hint strong { color: var(--accent); }
+
+/* Wide rows with the price on the right instead of tall cards */
+ul { grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 14px; }
+li { position: relative; gap: 6px; padding: 18px 18px 16px 104px; border-radius: 14px; background: var(--card); transition: background .15s; }
+[role=tabpanel] ul > li:hover { background: var(--card-hover); }
+.head { min-height: 30px; padding-right: 116px; }
+h4 { font-size: 19px; color: var(--strong); }
+.slot { position: absolute; left: 18px; top: 18px; width: 68px; height: 68px; padding: 9px; border-radius: 50%; background: var(--slot); }
+.good .slot { background: var(--slot-good); }
+.bad .slot { background: var(--slot-bad); }
+.slot svg { display: block; width: 100%; height: 100%; transition: transform .2s; }
+li:hover .slot svg { transform: scale(1.18) rotate(-6deg); }
+.price { position: absolute; top: 14px; right: 18px; margin: 0; color: var(--accent); font-size: 22px; font-weight: 800; }
+.cooldown { color: var(--faint); }
+
+.stats section { border-radius: 14px; background: var(--card); }
+.stats li { padding: 7px 0; border-radius: 0; background: none; }
+[role=tabpanel] .stats li:hover { background: none; }
+.stats li + li { border-top: 1px solid var(--line); }
+.stats .bad { color: var(--bad); }
+.stats .good { color: var(--good); }
+.search input { color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding-inline: 20px; background: var(--card); }
+.search input::placeholder { color: var(--faint); }
+#found article { border-radius: 14px; background: var(--card-hover); }
+
+@media (max-width: 600px) {
+  body { padding-inline: 12px; }
+  .scene, header { height: 350px; }
+  .theme { top: 10px; right: 12px; }
+  header { padding-top: 60px; }
+  h1 { font-size: 34px; }
+  header p { font-size: 16px; }
+  .h2 [role=tab] { padding: 10px 15px; }
+  li { padding: 14px 14px 14px 78px; }
+  .slot { left: 12px; top: 14px; width: 54px; height: 54px; }
+  .head { min-height: 0; padding-right: 0; }
+  .price { position: static; }
+}
+
 </style>
+<div class="scene" aria-hidden="true"><svg viewBox="0 0 1600 460" preserveAspectRatio="xMidYMax slice">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset=".45" stop-color="var(--sky2)"/><stop offset=".72" stop-color="var(--sky3)"/><stop offset=".92" stop-color="var(--sky4)"/></linearGradient></defs>
+<rect width="1600" height="460" fill="url(#sky)"/>
+<g fill="var(--stars)"><circle cx="120" cy="40" r="1" opacity="0.4"/><circle cx="260" cy="90" r="1.5" opacity="0.55"/><circle cx="390" cy="30" r="2" opacity="0.7"/><circle cx="520" cy="70" r="1" opacity="0.85"/><circle cx="700" cy="34" r="1.5" opacity="0.4"/><circle cx="860" cy="80" r="2" opacity="0.55"/><circle cx="1010" cy="28" r="1" opacity="0.7"/><circle cx="1130" cy="66" r="1.5" opacity="0.85"/><circle cx="1320" cy="40" r="2" opacity="0.4"/><circle cx="1460" cy="96" r="1" opacity="0.55"/><circle cx="1540" cy="30" r="1.5" opacity="0.7"/></g>
+<circle cx="800" cy="372" r="86" fill="var(--sun)"/>
+<path d="M0 372q180-52 380-22t420 2 420-14 380 20v102H0z" fill="var(--hills)"/>
+<path d="M1262 392Q1290 230 1236 128" stroke="var(--trail)" stroke-width="7" stroke-linecap="round" fill="none" opacity=".45"/>
+<g class="rocket" fill="var(--near)"><g transform="translate(1232 118) scale(0.9)"><path d="M-9 0v-44q0-14 9-24 9 10 9 24V0zM-9-14l-9 12V6h9M9-14l9 12V6H9"/><path class="fire" d="M-7 6Q0 60 7 6z" fill="var(--fire)"/></g></g>
+<g fill="var(--far)"><g transform="translate(180 400) scale(0.8)"><path d="M0 0v-40h30v-80h18v80h10v-104h20v104h10v-58h18v58h14V0z"/><path d="M39-120v-14M68-144v-16" stroke="var(--near)" stroke-width="3"/><circle class="lamp" cx="68" cy="-162" r="3.5" fill="#ff5a4a"/><rect x="34" y="-104" width="10" height="6" fill="var(--window)"/><rect x="34" y="-84" width="10" height="6" fill="var(--window)"/><rect x="62" y="-124" width="12" height="6" fill="var(--window)"/><rect x="62" y="-98" width="12" height="6" fill="var(--window)"/><rect x="62" y="-72" width="12" height="6" fill="var(--window)"/><rect x="92" y="-80" width="10" height="6" fill="var(--window)"/></g><g transform="translate(330 400) scale(0.8)"><path d="M0 0v-44q26-16 52 0V0z"/><path d="M8-20h36" stroke="var(--detail)" stroke-width="3"/></g><g transform="translate(610 400) scale(0.7)"><path d="M0 0v-46h22v-62h16v62h20v-70h16v70h16V0z"/><g fill="var(--smoke)"><g transform="translate(30 -114) scale(1)"><g class="smoke" style="animation-delay:-5s"><circle r="9"/><circle cx="7" cy="-13" r="12"/><circle cx="-4" cy="-28" r="15"/></g></g><g transform="translate(66 -122) scale(1)"><g class="smoke" style="animation-delay:-8s"><circle r="9"/><circle cx="7" cy="-13" r="12"/><circle cx="-4" cy="-28" r="15"/></g></g></g><rect x="10" y="-34" width="7" height="6" fill="var(--window)"/><rect x="24" y="-34" width="7" height="6" fill="var(--window)"/><rect x="60" y="-34" width="7" height="6" fill="var(--window)"/><rect x="74" y="-34" width="7" height="6" fill="var(--window)"/></g><g transform="translate(960 400) scale(0.7)"><path d="M0 0v-40h30v-80h18v80h10v-104h20v104h10v-58h18v58h14V0z"/><path d="M39-120v-14M68-144v-16" stroke="var(--near)" stroke-width="3"/><circle class="lamp" cx="68" cy="-162" r="3.5" fill="#ff5a4a"/><rect x="34" y="-104" width="10" height="6" fill="var(--window)"/><rect x="34" y="-84" width="10" height="6" fill="var(--window)"/><rect x="62" y="-124" width="12" height="6" fill="var(--window)"/><rect x="62" y="-98" width="12" height="6" fill="var(--window)"/><rect x="62" y="-72" width="12" height="6" fill="var(--window)"/><rect x="92" y="-80" width="10" height="6" fill="var(--window)"/></g><g transform="translate(1090 400) scale(0.7)"><path d="M0 0v-52l8-8h54l8 8V0z"/><circle cx="35" cy="-32" r="13" fill="var(--detail)"/><g transform="translate(35 -32)"><path class="turn" d="M-2-12h4v24h-4zM-12-2h24v4h-24z" fill="var(--window)"/></g></g><g transform="translate(1400 400) scale(0.8)"><path d="M0 0v-46h22v-62h16v62h20v-70h16v70h16V0z"/><g fill="var(--smoke)"><g transform="translate(30 -114) scale(1)"><g class="smoke" style="animation-delay:-8s"><circle r="9"/><circle cx="7" cy="-13" r="12"/><circle cx="-4" cy="-28" r="15"/></g></g><g transform="translate(66 -122) scale(1)"><g class="smoke" style="animation-delay:-11s"><circle r="9"/><circle cx="7" cy="-13" r="12"/><circle cx="-4" cy="-28" r="15"/></g></g></g><rect x="10" y="-34" width="7" height="6" fill="var(--window)"/><rect x="24" y="-34" width="7" height="6" fill="var(--window)"/><rect x="60" y="-34" width="7" height="6" fill="var(--window)"/><rect x="74" y="-34" width="7" height="6" fill="var(--window)"/></g></g>
+<path d="M0 398h1600v62H0z" fill="var(--ground)"/>
+<g fill="var(--near)">
+<path d="M440 312q90 34 180 0q90 34 180 0q90 34 180 0q90 34 180 0" fill="none" stroke="var(--near)" stroke-width="2"/>
+<g transform="translate(440 402) scale(1)"><path d="M-2 0v-96h4V0zM-22-90h44v4h-44zM-15-78h30v3h-30z"/></g><g transform="translate(620 402) scale(1)"><path d="M-2 0v-96h4V0zM-22-90h44v4h-44zM-15-78h30v3h-30z"/></g><g transform="translate(800 402) scale(1)"><path d="M-2 0v-96h4V0zM-22-90h44v4h-44zM-15-78h30v3h-30z"/></g><g transform="translate(980 402) scale(1)"><path d="M-2 0v-96h4V0zM-22-90h44v4h-44zM-15-78h30v3h-30z"/></g><g transform="translate(1160 402) scale(1)"><path d="M-2 0v-96h4V0zM-22-90h44v4h-44zM-15-78h30v3h-30z"/></g>
+<g transform="translate(470 402) scale(1)"><path d="M0 0v-46h22v-62h16v62h20v-70h16v70h16V0z"/><g fill="var(--smoke)"><g transform="translate(30 -114) scale(1)"><g class="smoke" style="animation-delay:-1s"><circle r="9"/><circle cx="7" cy="-13" r="12"/><circle cx="-4" cy="-28" r="15"/></g></g><g transform="translate(66 -122) scale(1)"><g class="smoke" style="animation-delay:-4s"><circle r="9"/><circle cx="7" cy="-13" r="12"/><circle cx="-4" cy="-28" r="15"/></g></g></g><rect x="10" y="-34" width="7" height="6" fill="var(--window)"/><rect x="24" y="-34" width="7" height="6" fill="var(--window)"/><rect x="60" y="-34" width="7" height="6" fill="var(--window)"/><rect x="74" y="-34" width="7" height="6" fill="var(--window)"/></g><g transform="translate(640 402) scale(1)"><path d="M0 0v-52l8-8h54l8 8V0z"/><circle cx="35" cy="-32" r="13" fill="var(--detail)"/><g transform="translate(35 -32)"><path class="turn" d="M-2-12h4v24h-4zM-12-2h24v4h-24z" fill="var(--window)"/></g></g><g transform="translate(720 402) scale(1)"><path d="M0 0v-52l8-8h54l8 8V0z"/><circle cx="35" cy="-32" r="13" fill="var(--detail)"/><g transform="translate(35 -32)"><path class="turn" d="M-2-12h4v24h-4zM-12-2h24v4h-24z" fill="var(--window)"/></g></g><g transform="translate(838 402) scale(1)"><path d="M0 0v-40h30v-80h18v80h10v-104h20v104h10v-58h18v58h14V0z"/><path d="M39-120v-14M68-144v-16" stroke="var(--near)" stroke-width="3"/><circle class="lamp" cx="68" cy="-162" r="3.5" fill="#ff5a4a"/><rect x="34" y="-104" width="10" height="6" fill="var(--window)"/><rect x="34" y="-84" width="10" height="6" fill="var(--window)"/><rect x="62" y="-124" width="12" height="6" fill="var(--window)"/><rect x="62" y="-98" width="12" height="6" fill="var(--window)"/><rect x="62" y="-72" width="12" height="6" fill="var(--window)"/><rect x="92" y="-80" width="10" height="6" fill="var(--window)"/></g><g transform="translate(1010 402) scale(1)"><path d="M0 0v-44q26-16 52 0V0z"/><path d="M8-20h36" stroke="var(--detail)" stroke-width="3"/></g><g transform="translate(1072 402) scale(1)"><path d="M0 0v-44q26-16 52 0V0z"/><path d="M8-20h36" stroke="var(--detail)" stroke-width="3"/></g><g transform="translate(1190 402) scale(1)"><path d="M0 0v-52l8-8h54l8 8V0z"/><circle cx="35" cy="-32" r="13" fill="var(--detail)"/><g transform="translate(35 -32)"><path class="turn" d="M-2-12h4v24h-4zM-12-2h24v4h-24z" fill="var(--window)"/></g></g><g transform="translate(1290 402) scale(1)"><path d="M0 0l10-20h44l-8 20z"/><path d="M14-16h34M11-9h34" stroke="var(--solar)" stroke-width="1.5"/></g><g transform="translate(1350 402) scale(1)"><path d="M0 0l10-20h44l-8 20z"/><path d="M14-16h34M11-9h34" stroke="var(--solar)" stroke-width="1.5"/></g><g transform="translate(1410 402) scale(1)"><path d="M0 0l10-20h44l-8 20z"/><path d="M14-16h34M11-9h34" stroke="var(--solar)" stroke-width="1.5"/></g><g transform="translate(1470 402) scale(1)"><path d="M0 0l10-20h44l-8 20z"/><path d="M14-16h34M11-9h34" stroke="var(--solar)" stroke-width="1.5"/></g><g transform="translate(1530 402) scale(1)"><path d="M0 0l10-20h44l-8 20z"/><path d="M14-16h34M11-9h34" stroke="var(--solar)" stroke-width="1.5"/></g></g>
+<path d="M0 440q300-8 700 2t900-4v26H0z" fill="var(--page)"/>
+<g fill="var(--front)"><g transform="translate(452 440) scale(1)"><path d="M0 0v-22h20V0z"/><path d="M24 0v-22h20V0z"/><path d="M48 0v-22h20V0z"/><path d="M72 0v-22h20V0z"/><path d="M96 0v-22h20V0z"/><path d="M120 0v-22h20V0z"/><path d="M144 0v-22h20V0z"/><path d="M168 0v-22h20V0z"/><path d="M192 0v-22h20V0z"/><path d="M216 0v-22h20V0z"/><path d="M240 0v-22h20V0z"/><path d="M264 0v-22h20V0z"/><path d="M288 0v-22h20V0z"/><path d="M312 0v-22h20V0z"/><path d="M336 0v-22h20V0z"/></g><g transform="translate(500 420) scale(1)"><path d="M-14 0v-14h28V0zM-8-14v-12h16v12z"/><path d="M-6-24l-30-6 1-6 31 5z"/></g><g transform="translate(640 420) scale(1)"><path d="M-14 0v-14h28V0zM-8-14v-12h16v12z"/><path d="M-6-24l-30-6 1-6 31 5z"/></g>
+<g transform="translate(90 434) scale(1.1)"><path d="M-30 0q-6-24 14-30Q14-42 34-20q8 10 6 20h-6l-5-8-6 8h-7l-4-8-6 8h-8l-4-8-7 8z"/><path d="M30-22l22-6-12 12z"/><path d="M-10-30l4-14 8 11M6-34l7-12 6 14"/><circle class="eye" cx="27" cy="-19" r="2.6" fill="#ff4a3d"/></g><g transform="translate(190 440) scale(0.8)"><path d="M-30 0q-6-24 14-30Q14-42 34-20q8 10 6 20h-6l-5-8-6 8h-7l-4-8-6 8h-8l-4-8-7 8z"/><path d="M30-22l22-6-12 12z"/><path d="M-10-30l4-14 8 11M6-34l7-12 6 14"/><circle class="eye" cx="27" cy="-19" r="2.6" fill="#ff4a3d"/></g><g transform="translate(286 436) scale(1.3)"><path d="M-30 0q-6-24 14-30Q14-42 34-20q8 10 6 20h-6l-5-8-6 8h-7l-4-8-6 8h-8l-4-8-7 8z"/><path d="M30-22l22-6-12 12z"/><path d="M-10-30l4-14 8 11M6-34l7-12 6 14"/><circle class="eye" cx="27" cy="-19" r="2.6" fill="#ff4a3d"/></g></g>
+<path class="laser" d="M462 386L330 418" stroke="#ff5a4a" stroke-width="2.5"/>
+</svg></div><div class="theme" role="group" aria-label="Тема страницы">
+<button data-theme="light" aria-label="Светлая тема" title="Светлая тема"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" stroke="none"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.5 12H22M5 5l1.7 1.700M17.3 17.300L19 19M19 5l-1.7 1.700M6.7 17.300L5 19"/></svg></button>
+<button data-theme="dark" aria-label="Тёмная тема" title="Тёмная тема"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.500A9 9 0 0 1 9.5 3.500a9 9 0 1 0 11 11z"/></svg></button>
+</div>
+<script>{
+const root = document.documentElement;
+const system = matchMedia('(prefers-color-scheme: light)');
+const buttons = document.querySelectorAll('.theme button');
+const update = () => {
+  const theme = root.dataset.theme || (system.matches ? 'light' : 'dark');
+  for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.theme === theme);
+};
+// The storage can be forbidden in the browser, then the choice lasts until the page is closed.
+try { const saved = localStorage.getItem('theme'); if (saved === 'light' || saved === 'dark') root.dataset.theme = saved; } catch {}
+for (const button of buttons) button.onclick = () => {
+  root.dataset.theme = button.dataset.theme;
+  try { localStorage.setItem('theme', button.dataset.theme); } catch {}
+  update();
+};
+system.onchange = update;
+update();
+}</script>
 <header>
 <h1>Вмешайтесь в игру</h1>
 <p>Эти команды сразу срабатывают в Factorio на стриме.</p>
@@ -78,99 +203,99 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 </div><div class="sorting" role="group" aria-label="Сортировка"><button type="button" data-sort="" aria-label="Обычный порядок" aria-pressed="true"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="3" rx="1"/><rect x="1" y="7.5" width="16" height="3" rx="1"/><rect x="1" y="13" width="16" height="3" rx="1"/></svg></button><button type="button" data-sort="name" aria-label="По алфавиту, от А до Я" aria-pressed="false">Ая</button><button type="button" data-sort="up" aria-label="Сначала дешёвые" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="5" height="3" rx="1"/><rect x="1" y="7.5" width="10" height="3" rx="1"/><rect x="1" y="13" width="16" height="3" rx="1"/></svg></button><button type="button" data-sort="down" aria-label="Сначала дорогие" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="3" rx="1"/><rect x="1" y="7.5" width="10" height="3" rx="1"/><rect x="1" y="13" width="5" height="3" rx="1"/></svg></button></div></div>
 <section id="donation-good" role="tabpanel" aria-labelledby="tab-donation-good">
 <h3 class="title">Положительные</h3>
-<ul>
+<ul class="good">
 <li data-price="20">
-<h4>Ускорение на 2 минуты</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M3 6l10 10L3 26zM15 6l14 10-14 10z" fill="#7fd67f" /></g></svg></div><h4>Ускорение на 2 минуты</h4></div>
 <p class="price">20 ₽</p>
 <p>Напишите в донате: «ускорение»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="20">
-<h4>Выдать чебурек стримеру</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M2 20Q4 6 16 6t14 14q0 5-14 5T2 20z" fill="#e0a04a" /><path d="M5 21q11 4 22 0" fill="none" stroke="#a8692a" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="13" r="1.3" fill="#a8692a" stroke="none"/><circle cx="19" cy="11" r="1.3" fill="#a8692a" stroke="none"/><circle cx="22" cy="16" r="1.3" fill="#a8692a" stroke="none"/></g></svg></div><h4>Выдать чебурек стримеру</h4></div>
 <p>Сочный чебурек возвращает половину здоровья.</p>
 <p class="price">20 ₽</p>
 <p>Напишите в донате: «чебурек»</p>
 <p class="cooldown">Не чаще, чем раз в 30 с</p>
 </li>
 <li data-price="30">
-<h4>Стартовый набор</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M7 28L21 8" fill="none" stroke="#141314" stroke-width="5" stroke-linecap="round"/><path d="M7 28L21 8" fill="none" stroke="#a8703a" stroke-width="2.8" stroke-linecap="round"/><path d="M8 5q12-5 20 13-8-8-14-7z" fill="#b9bdc0" /></g></svg></div><h4>Стартовый набор</h4></div>
 <p>Уголь, плиты, печи и буры для начала.</p>
 <p class="price">30 ₽</p>
 <p>Напишите в донате: «старт»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="30">
-<h4>Набор «Логистика»</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><rect x="2" y="9" width="28" height="14" rx="1" fill="#4b4a4b" /><path d="M5 11l5 5-5 5h4l5-5-5-5zM14 11l5 5-5 5h4l5-5-5-5z" fill="#ffc933" stroke="none"/><path d="M2 9h28M2 23h28" fill="none" stroke="#8d8c8d" stroke-width="2.4"/></g></svg></div><h4>Набор «Логистика»</h4></div>
 <p>Конвейеры, разделители и манипуляторы.</p>
 <p class="price">30 ₽</p>
 <p>Напишите в донате: «логистика»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="30">
-<h4>Набор «Производство»</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><rect x="3" y="5" width="26" height="23" rx="3" fill="#77797c" /><g transform="translate(7.5 7.5) scale(0.54)"><path d="M13.5 2h5l.8 4 2.7 1.1L25.4 4.8l3.5 3.5-2.3 3.4 1.1 2.7 4 .8v3.6l-4 .8-1.1 2.7 2.3 3.4-3.5 3.5-3.4-2.3-2.7 1.1-.8 4h-5l-.8-4L10 25.9l-3.4 2.3-3.5-3.5 2.3-3.4L4.3 18.6l-4-.8v-3.6l4-.8 1.1-2.7L3.1 7.3 6.6 3.8 10 6.1l2.7-1.1z" fill="#d6a24a" transform="translate(1.3 1.3) scale(.92)"/><circle cx="16" cy="16" r="5" fill="#2b2a2b" /></g><rect x="5" y="2" width="5" height="5" rx="1" fill="#b9bdc0" /><rect x="22" y="2" width="5" height="5" rx="1" fill="#b9bdc0" /></g></svg></div><h4>Набор «Производство»</h4></div>
 <p>Сборочные автоматы, буры, печи и опоры.</p>
 <p class="price">30 ₽</p>
 <p>Напишите в донате: «производство»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="30">
-<h4>Набор «Пар»</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><rect x="3" y="15" width="26" height="13" rx="3" fill="#8a6f52" /><circle cx="10" cy="21.5" r="4" fill="#f0702a" /><rect x="19" y="10" width="5" height="6" rx="1" fill="#77797c" /><circle cx="21" cy="6" r="3" fill="#e8e8e8" /><circle cx="26" cy="4" r="2.4" fill="#e8e8e8" /><path d="M18 20h8M18 24h8" fill="none" stroke="#141314" stroke-width="1.4" stroke-linecap="round"/></g></svg></div><h4>Набор «Пар»</h4></div>
 <p>Бойлеры и паровые двигатели.</p>
 <p class="price">30 ₽</p>
 <p>Напишите в донате: «пар»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="30">
-<h4>Набор «Солнце»</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M7 9h18l5 16H2z" fill="#2f6fb0" /><path d="M13 9l-2 16M19 9l2 16M5 15h22M4 20h24" fill="none" stroke="#a9d0f2"/><circle cx="26" cy="5" r="3.5" fill="#ffd257" /></g></svg></div><h4>Набор «Солнце»</h4></div>
 <p>Солнечные панели и аккумуляторы.</p>
 <p class="price">30 ₽</p>
 <p>Напишите в донате: «солнце»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="30">
-<h4>Набор «Атом»</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="#7fe0a0" stroke-width="1.8" transform="rotate(0 16 16)"/><ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="#7fe0a0" stroke-width="1.8" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="#7fe0a0" stroke-width="1.8" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="3.5" fill="#b6ffce" /></g></svg></div><h4>Набор «Атом»</h4></div>
 <p>Реактор и всё для ядерной энергии.</p>
 <p class="price">30 ₽</p>
 <p>Напишите в донате: «атом»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="30">
-<h4>Набор «Нефть»</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><rect x="7" y="3" width="18" height="26" rx="3" fill="#3b3a3d" /><path d="M7 10h18M7 22h18" fill="none" stroke="#77797c" stroke-width="2"/><path d="M16 11c3 4 4 5 4 7a4 4 0 0 1-8 0c0-2 1-3 4-7z" fill="#ffb950" /></g></svg></div><h4>Набор «Нефть»</h4></div>
 <p>Всё, чтобы добывать и перерабатывать нефть.</p>
 <p class="price">30 ₽</p>
 <p>Напишите в донате: «нефть»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="100">
-<h4>Ангел-собутыльник</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="16" cy="4" rx="7" ry="2" fill="none" stroke="#ffd257" stroke-width="2.2"/><path d="M12 15Q2 8 1 14t8 11zM20 15q10-7 11-1t-8 11z" fill="#f3f3f3" /><circle cx="16" cy="12" r="4.5" fill="#e6b48c" /><path d="M9 29q0-12 7-12t7 12z" fill="#cfe4f5" /></g></svg></div><h4>Ангел-собутыльник</h4></div>
 <p>Спускается с небес, обнимает стримера и минуту бережёт: неуязвимость, быстрый бег и подарки с неба.</p>
 <p class="price">100 ₽</p>
 <p>Напишите в донате: «ангел»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="50">
-<h4>Бессмертие</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M16 2l12 4v9q0 10-12 15Q4 25 4 15V6z" fill="#5aa7d8" /><path d="M16 5v22Q7 23 7 15V8z" fill="#8fcdf2" stroke="none"/><path d="M14.5 10h3v4h4v3h-4v6h-3v-6h-4v-3h4z" fill="#fff" /></g></svg></div><h4>Бессмертие</h4></div>
 <p>Две минуты стример не получает урона.</p>
 <p class="price">50 ₽</p>
 <p>Напишите в донате: «бессмертие»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="50">
-<h4>Турбозавод</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M13.5 2h5l.8 4 2.7 1.1L25.4 4.8l3.5 3.5-2.3 3.4 1.1 2.7 4 .8v3.6l-4 .8-1.1 2.7 2.3 3.4-3.5 3.5-3.4-2.3-2.7 1.1-.8 4h-5l-.8-4L10 25.9l-3.4 2.3-3.5-3.5 2.3-3.4L4.3 18.6l-4-.8v-3.6l4-.8 1.1-2.7L3.1 7.3 6.6 3.8 10 6.1l2.7-1.1z" fill="#ffb950" transform="translate(1.3 1.3) scale(.92)"/><circle cx="16" cy="16" r="5" fill="#2b2a2b" /><g transform="translate(9 8) scale(0.44)"><path d="M18 2L7 18h7l-3 12L25 13h-8z" fill="#fff" /></g></g></svg></div><h4>Турбозавод</h4></div>
 <p>Две минуты все машины работают вдвое быстрее.</p>
 <p class="price">50 ₽</p>
 <p>Напишите в донате: «турбо»</p>
 <p class="cooldown">Не чаще, чем раз в 3 мин</p>
 </li>
 <li data-price="500">
-<h4>Золотой унитаз</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><rect x="5" y="3" width="8" height="13" rx="2" fill="#ffd257" /><path d="M10 15h18q0 8-8 10v4H11v-5q-3-3-1-9z" fill="#f0b92e" /><ellipse cx="19" cy="15" rx="9" ry="2.4" fill="#fff0b0" /><circle cx="9" cy="7" r="1.2" fill="#a8692a" stroke="none"/></g></svg></div><h4>Золотой унитаз</h4></div>
 <p>Дар шейха ДжонЛутора. Пока стример сидит на нём, вся база работает в 5 раз быстрее.</p>
 <p class="price">500 ₽</p>
 <p>Текст доната любой</p>
 <p class="cooldown">Не чаще, чем раз в 3 мин</p>
 </li>
 <li data-price="100">
-<h4>Обогащение ресурсов</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M3 26l3-9 6-3 5 4 2 8z" fill="#3f8fc4" /><path d="M14 26l2-12 6-4 7 7v9z" fill="#3f8fc4" /><path d="M18 15l4-2 3 3M7 19l4-2" fill="none" stroke="#bfe6ff"/><path d="M8 1h4v4h4v4h-4v4H8V9H4V5h4z" fill="#7fd67f" /></g></svg></div><h4>Обогащение ресурсов</h4></div>
 <p>Месторождения, где стоят буры стримера, становятся богаче на 50%.</p>
 <p class="price">100 ₽</p>
 <p>Напишите в донате: «обогащение»</p>
@@ -180,155 +305,155 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 </section>
 <section id="donation-bad" role="tabpanel" aria-labelledby="tab-donation-bad">
 <h3 class="title">Отрицательные</h3>
-<ul>
+<ul class="bad">
 <li data-price="50">
-<h4>Атака кусак</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M9 14L3 10M8 18H2M9 22l-5 5M23 14l6-4M24 18h6M23 22l5 5" fill="none" stroke="#141314" stroke-width="3" stroke-linecap="round"/><path d="M9 14L3 10M8 18H2M9 22l-5 5M23 14l6-4M24 18h6M23 22l5 5" fill="none" stroke="#5a3a20" stroke-width="1.4" stroke-linecap="round"/><path d="M12 9L9 3l6 4M20 9l3-6-6 4" fill="#d9cdb4" /><ellipse cx="16" cy="18" rx="8" ry="10" fill="#9a6b3f" /><path d="M16 9v18M10 14q6 3 12 0M9 20q7 3 14 0" fill="none" stroke="#5a3a20"/><circle cx="13" cy="11" r="1.4" fill="#ff4a3d" stroke="none"/><circle cx="19" cy="11" r="1.4" fill="#ff4a3d" stroke="none"/></g></svg></div><h4>Атака кусак</h4></div>
 <p>Чем дальше развился стример, тем больше и сильнее кусаки.</p>
 <p class="price">50 ₽</p>
 <p>Напишите в донате: «кусаки»</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
 <li data-price="20">
-<h4>Минус половина здоровья</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M16 28C6 21 3 16 3 11a6.5 6.5 0 0 1 13-2 6.5 6.5 0 0 1 13 2c0 5-3 10-13 17z" fill="#d8433a" /><path d="M16 9l-3 5 5 3-4 5 2 6" fill="none" stroke-width="2.4"/></g></svg></div><h4>Минус половина здоровья</h4></div>
 <p class="price">20 ₽</p>
 <p>Напишите в донате: «урон»</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
 <li data-price="50">
-<h4>Атака плевак</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M9 14L3 10M8 18H2M9 22l-5 5M23 14l6-4M24 18h6M23 22l5 5" fill="none" stroke="#141314" stroke-width="3" stroke-linecap="round"/><path d="M9 14L3 10M8 18H2M9 22l-5 5M23 14l6-4M24 18h6M23 22l5 5" fill="none" stroke="#3d5220" stroke-width="1.4" stroke-linecap="round"/><path d="M12 9L9 3l6 4M20 9l3-6-6 4" fill="#d9cdb4" /><ellipse cx="16" cy="18" rx="8" ry="10" fill="#6f8f3a" /><path d="M16 9v18M10 14q6 3 12 0M9 20q7 3 14 0" fill="none" stroke="#3d5220"/><circle cx="13" cy="11" r="1.4" fill="#ff4a3d" stroke="none"/><circle cx="19" cy="11" r="1.4" fill="#ff4a3d" stroke="none"/><circle cx="6" cy="5" r="2.4" fill="#a6e04a" /><circle cx="26" cy="6" r="2" fill="#a6e04a" /><circle cx="16" cy="3" r="1.6" fill="#a6e04a" /></g></svg></div><h4>Атака плевак</h4></div>
 <p>Чем дальше развился стример, тем больше и сильнее плеваки.</p>
 <p class="price">50 ₽</p>
 <p>Напишите в донате: «плеваки»</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
 <li data-price="50">
-<h4>Комбинированная атака</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><g transform="translate(-1 5) scale(0.72)"><path d="M9 14L3 10M8 18H2M9 22l-5 5M23 14l6-4M24 18h6M23 22l5 5" fill="none" stroke="#141314" stroke-width="3" stroke-linecap="round"/><path d="M9 14L3 10M8 18H2M9 22l-5 5M23 14l6-4M24 18h6M23 22l5 5" fill="none" stroke="#5a3a20" stroke-width="1.4" stroke-linecap="round"/><path d="M12 9L9 3l6 4M20 9l3-6-6 4" fill="#d9cdb4" /><ellipse cx="16" cy="18" rx="8" ry="10" fill="#9a6b3f" /><path d="M16 9v18M10 14q6 3 12 0M9 20q7 3 14 0" fill="none" stroke="#5a3a20"/><circle cx="13" cy="11" r="1.4" fill="#ff4a3d" stroke="none"/><circle cx="19" cy="11" r="1.4" fill="#ff4a3d" stroke="none"/></g><g transform="translate(11 6) scale(0.68)"><path d="M9 14L3 10M8 18H2M9 22l-5 5M23 14l6-4M24 18h6M23 22l5 5" fill="none" stroke="#141314" stroke-width="3" stroke-linecap="round"/><path d="M9 14L3 10M8 18H2M9 22l-5 5M23 14l6-4M24 18h6M23 22l5 5" fill="none" stroke="#3d5220" stroke-width="1.4" stroke-linecap="round"/><path d="M12 9L9 3l6 4M20 9l3-6-6 4" fill="#d9cdb4" /><ellipse cx="16" cy="18" rx="8" ry="10" fill="#6f8f3a" /><path d="M16 9v18M10 14q6 3 12 0M9 20q7 3 14 0" fill="none" stroke="#3d5220"/><circle cx="13" cy="11" r="1.4" fill="#ff4a3d" stroke="none"/><circle cx="19" cy="11" r="1.4" fill="#ff4a3d" stroke="none"/></g><circle cx="20" cy="3" r="2" fill="#a6e04a" /></g></svg></div><h4>Комбинированная атака</h4></div>
 <p>Кусаки и плеваки вместе. Чем дальше развился стример, тем они сильнее.</p>
 <p class="price">50 ₽</p>
 <p>Напишите в донате: «атака»</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
 <li data-price="30">
-<h4>Пожар в лесу</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M6 26L11 9l5 17z" fill="#3f7a3a" /><g transform="translate(8 4) scale(0.8)"><path d="M16 2c1 6 9 9 9 17a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 4 2 4 2-3 1-8 3-13z" fill="#f0702a" /><path d="M16 15c1 3 4 4 4 8a4 4 0 0 1-8 0c0-3 3-4 4-8z" fill="#ffd257" stroke="none"/></g><rect x="10" y="26" width="2" height="4" rx="1" fill="#6b4526" /></g></svg></div><h4>Пожар в лесу</h4></div>
 <p>Поджигает лес рядом со стримером.</p>
 <p class="price">30 ₽</p>
 <p>Напишите в донате: «пожар»</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
 <li data-price="100">
-<h4>Землетрясение</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M2 13h28v15H2z" fill="#7a5c3e" /><path d="M2 13h28v4H2z" fill="#5f8a3f" /><path d="M17 13l-4 6 5 3-3 6h5l1-6-4-3 3-6z" fill="#141314" /><path d="M5 8l3-3 3 3M21 8l3-3 3 3" fill="none" stroke="#e8e8e8" stroke-width="1.8" stroke-linecap="round"/></g></svg></div><h4>Землетрясение</h4></div>
 <p>Трясёт землю и понемногу повреждает почти все постройки вокруг.</p>
 <p class="price">100 ₽</p>
 <p>Напишите в донате: «землетрясение»</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
 <li data-price="100">
-<h4>Гроза</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M7 17a6 6 0 0 1 1-12 8 8 0 0 1 14 1 5.5 5.5 0 0 1 2 11z" fill="#77818c" /><g transform="translate(8 11) scale(0.62)"><path d="M18 2L7 18h7l-3 12L25 13h-8z" fill="#ffe45c" /></g></g></svg></div><h4>Гроза</h4></div>
 <p>Молнии с Фульгоры бьют рядом со стримером. Куда попала молния, там постройкам конец.</p>
 <p class="price">100 ₽</p>
 <p>Напишите в донате: «гроза»</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
 <li data-price="300">
-<h4>Ядерный взрыв</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M12 29q2-6 1-11h6q-1 5 1 11z" fill="#c9662a" /><path d="M4 14a6 6 0 0 1 5-8 8 8 0 0 1 14 0 6 6 0 0 1 5 8q-4 5-12 5T4 14z" fill="#f0702a" /><path d="M9 12q7-7 14 0-7 5-14 0z" fill="#ffd257" stroke="none"/><ellipse cx="16" cy="28.5" rx="10" ry="2" fill="#7a5c3e" /></g></svg></div><h4>Ядерный взрыв</h4></div>
 <p>Прямо туда, где стоит стример.</p>
 <p class="price">300 ₽</p>
 <p>Текст доната любой</p>
 <p class="cooldown">Не чаще, чем раз в 5 мин</p>
 </li>
 <li data-price="150">
-<h4>Вражеский паукотрон</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M12 14L5 7 2 24M12 17l-6 1-1 11M20 14l7-7 3 17M20 17l6 1 1 11" fill="none" stroke="#141314" stroke-width="3.6" stroke-linecap="round"/><path d="M12 14L5 7 2 24M12 17l-6 1-1 11M20 14l7-7 3 17M20 17l6 1 1 11" fill="none" stroke="#8b8f94" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="16" cy="15" rx="7" ry="6" fill="#c94a3d" /><circle cx="13.5" cy="14" r="1.5" fill="#ffd257" stroke="none"/><circle cx="18.5" cy="14" r="1.5" fill="#ffd257" stroke="none"/></g></svg></div><h4>Вражеский паукотрон</h4></div>
 <p>Гонится за стримером и стреляет ракетами. Чем дальше развился стример, тем он сильнее.</p>
 <p class="price">150 ₽</p>
 <p>Текст доната любой</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
 <li data-price="100">
-<h4>Вонючка</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M6 28q-2-6 4-7-2-5 4-6-1-5 4-8 0 4 3 5 3 2 1 5 5 1 3 5 4 2 2 6z" fill="#7a5230" /><path d="M4 14q2-3 0-6M28 16q-2-3 0-6" fill="none" stroke="#a6e04a" stroke-width="2" stroke-linecap="round"/></g></svg></div><h4>Вонючка</h4></div>
 <p>Рядом появляется непонятное нечто и полминуты выпускает жуткое загрязнение.</p>
 <p class="price">100 ₽</p>
 <p>Напишите в донате: «вонючка»</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
 <li data-price="30">
-<h4>Кусака-химик</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M12 3h8v3h-1v7l8 13a2 2 0 0 1-2 3H7a2 2 0 0 1-2-3l8-13V6h-1z" fill="#d7e6ea" /><path d="M9.5 20h13l4 7H5.5z" fill="#8fd43a" /><circle cx="14" cy="24" r="1.4" fill="#e6ffc2" stroke="none"/><circle cx="19" cy="22.5" r="1.2" fill="#e6ffc2" stroke="none"/></g></svg></div><h4>Кусака-химик</h4></div>
 <p>Прибегает и кидается в стримера ядовитыми гранатами.</p>
 <p class="price">30 ₽</p>
 <p>Напишите в донате: «химик»</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
 <li data-price="50">
-<h4>Тормозуха</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M13 2h6v7l3 4v15a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V13l3-4z" fill="#7a4fa0" /><rect x="10" y="16" width="12" height="8" rx="0" fill="#efe6d0" /><path d="M13 20h6" fill="none" stroke="#141314" stroke-width="1.8" stroke-linecap="round"/></g></svg></div><h4>Тормозуха</h4></div>
 <p>Стример хлебнул тормозухи и минуту еле бегает.</p>
 <p class="price">50 ₽</p>
 <p>Напишите в донате: «тормозуха»</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
 <li data-price="100">
-<h4>Телепортация</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="16" cy="24" rx="13" ry="5" fill="#3a56b0" /><ellipse cx="16" cy="23" rx="8" ry="2.6" fill="#9fc4ff" stroke="none"/><path d="M16 1l7 8h-4v10h-6V9H9z" fill="#9fc4ff" /></g></svg></div><h4>Телепортация</h4></div>
 <p>Стримера закидывает в случайное место. Секунд тридцать бежать обратно.</p>
 <p class="price">100 ₽</p>
 <p>Напишите в донате: «телепорт»</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
 <li data-price="30">
-<h4>Бардак</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><rect x="3" y="18" width="10" height="10" rx="1" fill="#a8703a" /><g transform="translate(14 1) scale(0.45)"><path d="M13.5 2h5l.8 4 2.7 1.1L25.4 4.8l3.5 3.5-2.3 3.4 1.1 2.7 4 .8v3.6l-4 .8-1.1 2.7 2.3 3.4-3.5 3.5-3.4-2.3-2.7 1.1-.8 4h-5l-.8-4L10 25.9l-3.4 2.3-3.5-3.5 2.3-3.4L4.3 18.6l-4-.8v-3.6l4-.8 1.1-2.7L3.1 7.3 6.6 3.8 10 6.1l2.7-1.1z" fill="#b9bdc0" transform="translate(1.3 1.3) scale(.92)"/><circle cx="16" cy="16" r="5" fill="#2b2a2b" /></g><circle cx="23" cy="23" r="5" fill="#c9662a" /><rect x="4" y="5" width="7" height="7" rx="1" fill="#5f8a3f" transform="rotate(20 7 8)"/><path d="M16 19l-2 3M15 13l2 2" fill="none" stroke="#e8e8e8" stroke-width="1.6" stroke-linecap="round"/></g></svg></div><h4>Бардак</h4></div>
 <p>Половина инвентаря разлетается по земле и конвейерам.</p>
 <p class="price">30 ₽</p>
 <p>Напишите в донате: «бардак»</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
 <li data-price="20">
-<h4>Помойка</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M7 10h18l-2 19H9z" fill="#77797c" /><rect x="5" y="6" width="22" height="4" rx="1" fill="#9a9da1" /><rect x="12" y="3" width="8" height="3" rx="1" fill="#9a9da1" /><path d="M12 14l1 11M16 14v11M20 14l-1 11" fill="none" stroke="#141314" stroke-width="1.6" stroke-linecap="round"/></g></svg></div><h4>Помойка</h4></div>
 <p>Все свободные карманы забиваются мусором.</p>
 <p class="price">20 ₽</p>
 <p>Напишите в донате: «помойка»</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
 <li data-price="20">
-<h4>Беляш на вокзале</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><circle cx="16" cy="17" r="12" fill="#d8923c" /><circle cx="16" cy="17" r="5" fill="#7a4526" /><path d="M8 11q3-4 7-4M24 22q-2 3-6 4" fill="none" stroke="#f3c47a" stroke-width="2"/><circle cx="14.5" cy="16" r="1.2" fill="#b06a3a" stroke="none"/></g></svg></div><h4>Беляш на вокзале</h4></div>
 <p>Стример бежит как обычно, а потом беляш внезапно просится наружу. Минус 30% здоровья.</p>
 <p class="price">20 ₽</p>
 <p>Напишите в донате: «беляш»</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
 <li data-price="100">
-<h4>Квест: бомба</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><circle cx="14" cy="19" r="10" fill="#3b3a3d" /><rect x="17" y="6" width="6" height="5" rx="1" fill="#77797c" transform="rotate(38 20 8)"/><path d="M22 7q3-5 6-2" fill="none" stroke="#c9a46a" stroke-width="2"/><circle cx="28.5" cy="4.5" r="2.5" fill="#ffd257" /><path d="M8 17q1-4 5-5" fill="none" stroke="#8d8c8d" stroke-width="2"/></g></svg></div><h4>Квест: бомба</h4></div>
 <p>Минута, чтобы добежать до бомбы и разобрать её, а по дороге ждут враги. Успел: полное здоровье и сундучок с добычей. Не успел: бомба сама придёт к стримеру.</p>
 <p class="price">100 ₽</p>
 <p>Напишите в донате: «бомба»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="50">
-<h4>Криворукий монтажник</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M27 6l-4 4-3-1-1-3 4-4a7 7 0 0 0-9 9L3 22a4 4 0 0 0 6 6l11-11a7 7 0 0 0 7-11z" fill="#b9bdc0" /><circle cx="6.5" cy="25" r="1.5" fill="#2b2a2b" stroke="none"/><path d="M24 20q5 4 0 9M24 29l4-.5M24 29l.5-4" fill="none" stroke="#ff8a80" stroke-width="2" stroke-linecap="round"/></g></svg></div><h4>Криворукий монтажник</h4></div>
 <p>От 6 до 10 конвейеров где-то на базе повернулись не туда. Какие именно, стример не узнает: пусть ищет.</p>
 <p class="price">50 ₽</p>
 <p>Напишите в донате: «монтажник»</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 </li>
 <li data-price="100">
-<h4>Квест: рэкет</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><rect x="4" y="12" width="24" height="15" rx="1" fill="#a8703a" /><path d="M4 12q0-7 7-7h10q7 0 7 7z" fill="#c2874a" /><rect x="13" y="10" width="6" height="7" rx="1" fill="#ffd257" /><g transform="translate(15 14) scale(0.52)"><circle cx="16" cy="16" r="14" fill="#7fd67f" /><path d="M20 10q-8-4-8 1t8 5-8 5M16 6v20" fill="none" stroke-width="3"/></g></g></svg></div><h4>Квест: рэкет</h4></div>
 <p>Братва просит ресурсы: 3 минуты, чтобы принести их в сундук. Успел: издевательский приз. Не успел: заберут в 10 раз больше.</p>
 <p class="price">100 ₽</p>
 <p>Напишите в донате: «рэкет»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="100">
-<h4>Квест: вражеская база</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M3 28V13l5 3v-5l5 3V9h6v5l5-3v5l5-3v15z" fill="#7a6d62" /><rect x="13" y="20" width="6" height="8" rx="1" fill="#2b2a2b" /><path d="M22 9V1l7 3-7 3" fill="#d8433a" /></g></svg></div><h4>Квест: вражеская база</h4></div>
 <p>Недалеко выросла вражеская база. Стример должен уничтожить её вовремя, иначе ударят по его базе. За победу богатая добыча.</p>
 <p class="price">100 ₽</p>
 <p>Напишите в донате: «база»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="100">
-<h4>Квест: эвакуация инженера</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><circle cx="16" cy="9" r="5.5" fill="#e6b48c" /><path d="M5 29q0-13 11-13t11 13z" fill="#e0702a" /><path d="M9.5 8q0-7 6.5-7t6.5 7z" fill="#ffb950" /><path d="M12 18v11M20 18v11" fill="none" stroke="#ffd257" stroke-width="2"/></g></svg></div><h4>Квест: эвакуация инженера</h4></div>
 <p>Инженер застрял вдали от базы. Нужно найти его и довести домой живым через засады. Не довёл: наказание на 10 минут.</p>
 <p class="price">100 ₽</p>
 <p>Напишите в донате: «инженер»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="100">
-<h4>Обеднение ресурсов</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M3 26l3-9 6-3 5 4 2 8z" fill="#6d6a68" /><path d="M14 26l2-12 6-4 7 7v9z" fill="#6d6a68" /><path d="M18 15l4-2 3 3M7 19l4-2" fill="none" stroke="#a5a19e"/><path d="M4 5h12v4H4z" fill="#ff8a80" /></g></svg></div><h4>Обеднение ресурсов</h4></div>
 <p>Месторождения, где стоят буры стримера, теряют 30% оставшейся руды.</p>
 <p class="price">100 ₽</p>
 <p>Напишите в донате: «обеднение»</p>
@@ -338,30 +463,30 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 </section>
 <section id="donation-neutral" role="tabpanel" aria-labelledby="tab-donation-neutral">
 <h3 class="title">Нейтральные</h3>
-<ul>
+<ul class="neutral">
 <li data-price="50">
-<h4>Рыбный апокалипсис</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M22 16l8-7v14z" fill="#4f9fc4" /><ellipse cx="13" cy="16" rx="11" ry="7" fill="#6fc3e6" /><circle cx="7" cy="14" r="1.6" fill="#141314" stroke="none"/><path d="M13 11q3 5 0 10M17 12q2 4 0 8" fill="none" stroke="#2f7596"/></g></svg></div><h4>Рыбный апокалипсис</h4></div>
 <p>С неба падает рыба. Немного попадёт и на конвейеры.</p>
 <p class="price">50 ₽</p>
 <p>Напишите в донате: «рыба»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="200">
-<h4>Стримерский метеоризм</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><circle cx="11" cy="17" r="7" fill="#a9b84a" /><circle cx="20" cy="13" r="7" fill="#bccb5a" /><circle cx="22" cy="21" r="6" fill="#a9b84a" /><path d="M11 24q6 4 13 0M8 14q3-3 6 0M18 10q3-3 6 1" fill="none" stroke="#6d7a24"/><path d="M3 5q2 2 0 4M8 3q2 2 0 4" fill="none" stroke="#bccb5a" stroke-width="1.8" stroke-linecap="round"/></g></svg></div><h4>Стримерский метеоризм</h4></div>
 <p>У стримера вздутие живота. Лучше не стоять рядом.</p>
 <p class="price">200 ₽</p>
 <p>Текст доната любой</p>
 <p class="cooldown">Не чаще, чем раз в 1 мин</p>
 </li>
 <li data-price="100">
-<h4>Будем!</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><rect x="6" y="9" width="15" height="20" rx="2" fill="#e8a83a" /><path d="M21 13h4q3 0 3 5t-3 5h-4" fill="none" stroke-width="2.6"/><path d="M4 11q0-5 5-5 2-4 6-2 5-2 6 3 3 1 2 4z" fill="#fff7e2" /><path d="M10 15v9M14 15v9M18 15v9" fill="none" stroke="#b77718" stroke-width="1.5" stroke-linecap="round"/></g></svg></div><h4>Будем!</h4></div>
 <p>Стример минуту бегает как пьяный: быстро, но криво. А если встанет, его тошнит.</p>
 <p class="price">100 ₽</p>
 <p>Напишите в донате: «будем»</p>
 <p class="cooldown">Не чаще, чем раз в 1 мин</p>
 </li>
 <li data-price="100">
-<h4>Казино</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><circle cx="16" cy="16" r="14" fill="#2b2a2b" /><path d="M16 16V3.5A12.5 12.5 0 0 1 24.8 7.2z" fill="#1f1e1f" transform="rotate(0 16 16)" stroke="#ffd257" stroke-width=".8"/><path d="M16 16V3.5A12.5 12.5 0 0 1 24.8 7.2z" fill="#d8433a" transform="rotate(45 16 16)" stroke="#ffd257" stroke-width=".8"/><path d="M16 16V3.5A12.5 12.5 0 0 1 24.8 7.2z" fill="#1f1e1f" transform="rotate(90 16 16)" stroke="#ffd257" stroke-width=".8"/><path d="M16 16V3.5A12.5 12.5 0 0 1 24.8 7.2z" fill="#d8433a" transform="rotate(135 16 16)" stroke="#ffd257" stroke-width=".8"/><path d="M16 16V3.5A12.5 12.5 0 0 1 24.8 7.2z" fill="#1f1e1f" transform="rotate(180 16 16)" stroke="#ffd257" stroke-width=".8"/><path d="M16 16V3.5A12.5 12.5 0 0 1 24.8 7.2z" fill="#d8433a" transform="rotate(225 16 16)" stroke="#ffd257" stroke-width=".8"/><path d="M16 16V3.5A12.5 12.5 0 0 1 24.8 7.2z" fill="#1f1e1f" transform="rotate(270 16 16)" stroke="#ffd257" stroke-width=".8"/><path d="M16 16V3.5A12.5 12.5 0 0 1 24.8 7.2z" fill="#d8433a" transform="rotate(315 16 16)" stroke="#ffd257" stroke-width=".8"/><circle cx="16" cy="16" r="4" fill="#ffd257" /></g></svg></div><h4>Казино</h4></div>
 <p>Колесо крутится над стримером. Половина секторов хорошие, половина плохие. Есть джекпот и есть ядерка.</p>
 <p class="price">100 ₽</p>
 <p>Напишите в донате: «казино»</p>
@@ -380,85 +505,85 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 </div><div class="sorting" role="group" aria-label="Сортировка"><button type="button" data-sort="" aria-label="Обычный порядок" aria-pressed="true"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="3" rx="1"/><rect x="1" y="7.5" width="16" height="3" rx="1"/><rect x="1" y="13" width="16" height="3" rx="1"/></svg></button><button type="button" data-sort="name" aria-label="По алфавиту, от А до Я" aria-pressed="false">Ая</button><button type="button" data-sort="up" aria-label="Сначала дешёвые" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="5" height="3" rx="1"/><rect x="1" y="7.5" width="10" height="3" rx="1"/><rect x="1" y="13" width="16" height="3" rx="1"/></svg></button><button type="button" data-sort="down" aria-label="Сначала дорогие" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="3" rx="1"/><rect x="1" y="7.5" width="10" height="3" rx="1"/><rect x="1" y="13" width="5" height="3" rx="1"/></svg></button></div></div>
 <section id="points-good" role="tabpanel" aria-labelledby="tab-points-good">
 <h3 class="title">Положительные</h3>
-<ul>
+<ul class="good">
 <li data-price="400">
-<h4>Ускорение на 2 минуты</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M3 6l10 10L3 26zM15 6l14 10-14 10z" fill="#7fd67f" /></g></svg></div><h4>Ускорение на 2 минуты</h4></div>
 <p class="price">400 баллов</p>
 <p>Напишите в награде: «ускорение»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="400">
-<h4>Выдать чебурек стримеру</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M2 20Q4 6 16 6t14 14q0 5-14 5T2 20z" fill="#e0a04a" /><path d="M5 21q11 4 22 0" fill="none" stroke="#a8692a" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="13" r="1.3" fill="#a8692a" stroke="none"/><circle cx="19" cy="11" r="1.3" fill="#a8692a" stroke="none"/><circle cx="22" cy="16" r="1.3" fill="#a8692a" stroke="none"/></g></svg></div><h4>Выдать чебурек стримеру</h4></div>
 <p>Сочный чебурек возвращает половину здоровья.</p>
 <p class="price">400 баллов</p>
 <p>Напишите в награде: «чебурек»</p>
 <p class="cooldown">Не чаще, чем раз в 30 с</p>
 </li>
 <li data-price="600">
-<h4>Стартовый набор</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M7 28L21 8" fill="none" stroke="#141314" stroke-width="5" stroke-linecap="round"/><path d="M7 28L21 8" fill="none" stroke="#a8703a" stroke-width="2.8" stroke-linecap="round"/><path d="M8 5q12-5 20 13-8-8-14-7z" fill="#b9bdc0" /></g></svg></div><h4>Стартовый набор</h4></div>
 <p>Уголь, плиты, печи и буры для начала.</p>
 <p class="price">600 баллов</p>
 <p>Напишите в награде: «старт»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="600">
-<h4>Набор «Логистика»</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><rect x="2" y="9" width="28" height="14" rx="1" fill="#4b4a4b" /><path d="M5 11l5 5-5 5h4l5-5-5-5zM14 11l5 5-5 5h4l5-5-5-5z" fill="#ffc933" stroke="none"/><path d="M2 9h28M2 23h28" fill="none" stroke="#8d8c8d" stroke-width="2.4"/></g></svg></div><h4>Набор «Логистика»</h4></div>
 <p>Конвейеры, разделители и манипуляторы.</p>
 <p class="price">600 баллов</p>
 <p>Напишите в награде: «логистика»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="600">
-<h4>Набор «Производство»</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><rect x="3" y="5" width="26" height="23" rx="3" fill="#77797c" /><g transform="translate(7.5 7.5) scale(0.54)"><path d="M13.5 2h5l.8 4 2.7 1.1L25.4 4.8l3.5 3.5-2.3 3.4 1.1 2.7 4 .8v3.6l-4 .8-1.1 2.7 2.3 3.4-3.5 3.5-3.4-2.3-2.7 1.1-.8 4h-5l-.8-4L10 25.9l-3.4 2.3-3.5-3.5 2.3-3.4L4.3 18.6l-4-.8v-3.6l4-.8 1.1-2.7L3.1 7.3 6.6 3.8 10 6.1l2.7-1.1z" fill="#d6a24a" transform="translate(1.3 1.3) scale(.92)"/><circle cx="16" cy="16" r="5" fill="#2b2a2b" /></g><rect x="5" y="2" width="5" height="5" rx="1" fill="#b9bdc0" /><rect x="22" y="2" width="5" height="5" rx="1" fill="#b9bdc0" /></g></svg></div><h4>Набор «Производство»</h4></div>
 <p>Сборочные автоматы, буры, печи и опоры.</p>
 <p class="price">600 баллов</p>
 <p>Напишите в награде: «производство»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="600">
-<h4>Набор «Пар»</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><rect x="3" y="15" width="26" height="13" rx="3" fill="#8a6f52" /><circle cx="10" cy="21.5" r="4" fill="#f0702a" /><rect x="19" y="10" width="5" height="6" rx="1" fill="#77797c" /><circle cx="21" cy="6" r="3" fill="#e8e8e8" /><circle cx="26" cy="4" r="2.4" fill="#e8e8e8" /><path d="M18 20h8M18 24h8" fill="none" stroke="#141314" stroke-width="1.4" stroke-linecap="round"/></g></svg></div><h4>Набор «Пар»</h4></div>
 <p>Бойлеры и паровые двигатели.</p>
 <p class="price">600 баллов</p>
 <p>Напишите в награде: «пар»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="600">
-<h4>Набор «Солнце»</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M7 9h18l5 16H2z" fill="#2f6fb0" /><path d="M13 9l-2 16M19 9l2 16M5 15h22M4 20h24" fill="none" stroke="#a9d0f2"/><circle cx="26" cy="5" r="3.5" fill="#ffd257" /></g></svg></div><h4>Набор «Солнце»</h4></div>
 <p>Солнечные панели и аккумуляторы.</p>
 <p class="price">600 баллов</p>
 <p>Напишите в награде: «солнце»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="600">
-<h4>Набор «Атом»</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="#7fe0a0" stroke-width="1.8" transform="rotate(0 16 16)"/><ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="#7fe0a0" stroke-width="1.8" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="#7fe0a0" stroke-width="1.8" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="3.5" fill="#b6ffce" /></g></svg></div><h4>Набор «Атом»</h4></div>
 <p>Реактор и всё для ядерной энергии.</p>
 <p class="price">600 баллов</p>
 <p>Напишите в награде: «атом»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="600">
-<h4>Набор «Нефть»</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><rect x="7" y="3" width="18" height="26" rx="3" fill="#3b3a3d" /><path d="M7 10h18M7 22h18" fill="none" stroke="#77797c" stroke-width="2"/><path d="M16 11c3 4 4 5 4 7a4 4 0 0 1-8 0c0-2 1-3 4-7z" fill="#ffb950" /></g></svg></div><h4>Набор «Нефть»</h4></div>
 <p>Всё, чтобы добывать и перерабатывать нефть.</p>
 <p class="price">600 баллов</p>
 <p>Напишите в награде: «нефть»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="1000">
-<h4>Бессмертие</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M16 2l12 4v9q0 10-12 15Q4 25 4 15V6z" fill="#5aa7d8" /><path d="M16 5v22Q7 23 7 15V8z" fill="#8fcdf2" stroke="none"/><path d="M14.5 10h3v4h4v3h-4v6h-3v-6h-4v-3h4z" fill="#fff" /></g></svg></div><h4>Бессмертие</h4></div>
 <p>Две минуты стример не получает урона.</p>
 <p class="price">1 000 баллов</p>
 <p>Напишите в награде: «бессмертие»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="1000">
-<h4>Турбозавод</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M13.5 2h5l.8 4 2.7 1.1L25.4 4.8l3.5 3.5-2.3 3.4 1.1 2.7 4 .8v3.6l-4 .8-1.1 2.7 2.3 3.4-3.5 3.5-3.4-2.3-2.7 1.1-.8 4h-5l-.8-4L10 25.9l-3.4 2.3-3.5-3.5 2.3-3.4L4.3 18.6l-4-.8v-3.6l4-.8 1.1-2.7L3.1 7.3 6.6 3.8 10 6.1l2.7-1.1z" fill="#ffb950" transform="translate(1.3 1.3) scale(.92)"/><circle cx="16" cy="16" r="5" fill="#2b2a2b" /><g transform="translate(9 8) scale(0.44)"><path d="M18 2L7 18h7l-3 12L25 13h-8z" fill="#fff" /></g></g></svg></div><h4>Турбозавод</h4></div>
 <p>Две минуты все машины работают вдвое быстрее.</p>
 <p class="price">1 000 баллов</p>
 <p>Напишите в награде: «турбо»</p>
 <p class="cooldown">Не чаще, чем раз в 3 мин</p>
 </li>
 <li data-price="2000">
-<h4>Обогащение ресурсов</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M3 26l3-9 6-3 5 4 2 8z" fill="#3f8fc4" /><path d="M14 26l2-12 6-4 7 7v9z" fill="#3f8fc4" /><path d="M18 15l4-2 3 3M7 19l4-2" fill="none" stroke="#bfe6ff"/><path d="M8 1h4v4h4v4h-4v4H8V9H4V5h4z" fill="#7fd67f" /></g></svg></div><h4>Обогащение ресурсов</h4></div>
 <p>Месторождения, где стоят буры стримера, становятся богаче на 50%.</p>
 <p class="price">2 000 баллов</p>
 <p>Напишите в награде: «обогащение»</p>
@@ -468,9 +593,9 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 </section>
 <section id="points-bad" role="tabpanel" aria-labelledby="tab-points-bad">
 <h3 class="title">Отрицательные</h3>
-<ul>
+<ul class="bad">
 <li data-price="1000">
-<h4>Атака кусак</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M9 14L3 10M8 18H2M9 22l-5 5M23 14l6-4M24 18h6M23 22l5 5" fill="none" stroke="#141314" stroke-width="3" stroke-linecap="round"/><path d="M9 14L3 10M8 18H2M9 22l-5 5M23 14l6-4M24 18h6M23 22l5 5" fill="none" stroke="#5a3a20" stroke-width="1.4" stroke-linecap="round"/><path d="M12 9L9 3l6 4M20 9l3-6-6 4" fill="#d9cdb4" /><ellipse cx="16" cy="18" rx="8" ry="10" fill="#9a6b3f" /><path d="M16 9v18M10 14q6 3 12 0M9 20q7 3 14 0" fill="none" stroke="#5a3a20"/><circle cx="13" cy="11" r="1.4" fill="#ff4a3d" stroke="none"/><circle cx="19" cy="11" r="1.4" fill="#ff4a3d" stroke="none"/></g></svg></div><h4>Атака кусак</h4></div>
 <p>Чем дальше развился стример, тем больше и сильнее кусаки.</p>
 <p class="price">1 000 баллов</p>
 <p>Напишите в награде: «кусаки»</p>
@@ -478,14 +603,14 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
 <li data-price="400">
-<h4>Минус половина здоровья</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M16 28C6 21 3 16 3 11a6.5 6.5 0 0 1 13-2 6.5 6.5 0 0 1 13 2c0 5-3 10-13 17z" fill="#d8433a" /><path d="M16 9l-3 5 5 3-4 5 2 6" fill="none" stroke-width="2.4"/></g></svg></div><h4>Минус половина здоровья</h4></div>
 <p class="price">400 баллов</p>
 <p>Напишите в награде: «урон»</p>
 <p class="cooldown">Не чаще, чем раз в 20 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
 <li data-price="1000">
-<h4>Атака плевак</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M9 14L3 10M8 18H2M9 22l-5 5M23 14l6-4M24 18h6M23 22l5 5" fill="none" stroke="#141314" stroke-width="3" stroke-linecap="round"/><path d="M9 14L3 10M8 18H2M9 22l-5 5M23 14l6-4M24 18h6M23 22l5 5" fill="none" stroke="#3d5220" stroke-width="1.4" stroke-linecap="round"/><path d="M12 9L9 3l6 4M20 9l3-6-6 4" fill="#d9cdb4" /><ellipse cx="16" cy="18" rx="8" ry="10" fill="#6f8f3a" /><path d="M16 9v18M10 14q6 3 12 0M9 20q7 3 14 0" fill="none" stroke="#3d5220"/><circle cx="13" cy="11" r="1.4" fill="#ff4a3d" stroke="none"/><circle cx="19" cy="11" r="1.4" fill="#ff4a3d" stroke="none"/><circle cx="6" cy="5" r="2.4" fill="#a6e04a" /><circle cx="26" cy="6" r="2" fill="#a6e04a" /><circle cx="16" cy="3" r="1.6" fill="#a6e04a" /></g></svg></div><h4>Атака плевак</h4></div>
 <p>Чем дальше развился стример, тем больше и сильнее плеваки.</p>
 <p class="price">1 000 баллов</p>
 <p>Напишите в награде: «плеваки»</p>
@@ -493,7 +618,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
 <li data-price="1000">
-<h4>Комбинированная атака</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><g transform="translate(-1 5) scale(0.72)"><path d="M9 14L3 10M8 18H2M9 22l-5 5M23 14l6-4M24 18h6M23 22l5 5" fill="none" stroke="#141314" stroke-width="3" stroke-linecap="round"/><path d="M9 14L3 10M8 18H2M9 22l-5 5M23 14l6-4M24 18h6M23 22l5 5" fill="none" stroke="#5a3a20" stroke-width="1.4" stroke-linecap="round"/><path d="M12 9L9 3l6 4M20 9l3-6-6 4" fill="#d9cdb4" /><ellipse cx="16" cy="18" rx="8" ry="10" fill="#9a6b3f" /><path d="M16 9v18M10 14q6 3 12 0M9 20q7 3 14 0" fill="none" stroke="#5a3a20"/><circle cx="13" cy="11" r="1.4" fill="#ff4a3d" stroke="none"/><circle cx="19" cy="11" r="1.4" fill="#ff4a3d" stroke="none"/></g><g transform="translate(11 6) scale(0.68)"><path d="M9 14L3 10M8 18H2M9 22l-5 5M23 14l6-4M24 18h6M23 22l5 5" fill="none" stroke="#141314" stroke-width="3" stroke-linecap="round"/><path d="M9 14L3 10M8 18H2M9 22l-5 5M23 14l6-4M24 18h6M23 22l5 5" fill="none" stroke="#3d5220" stroke-width="1.4" stroke-linecap="round"/><path d="M12 9L9 3l6 4M20 9l3-6-6 4" fill="#d9cdb4" /><ellipse cx="16" cy="18" rx="8" ry="10" fill="#6f8f3a" /><path d="M16 9v18M10 14q6 3 12 0M9 20q7 3 14 0" fill="none" stroke="#3d5220"/><circle cx="13" cy="11" r="1.4" fill="#ff4a3d" stroke="none"/><circle cx="19" cy="11" r="1.4" fill="#ff4a3d" stroke="none"/></g><circle cx="20" cy="3" r="2" fill="#a6e04a" /></g></svg></div><h4>Комбинированная атака</h4></div>
 <p>Кусаки и плеваки вместе. Чем дальше развился стример, тем они сильнее.</p>
 <p class="price">1 000 баллов</p>
 <p>Напишите в награде: «атака»</p>
@@ -501,7 +626,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
 <li data-price="600">
-<h4>Пожар в лесу</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M6 26L11 9l5 17z" fill="#3f7a3a" /><g transform="translate(8 4) scale(0.8)"><path d="M16 2c1 6 9 9 9 17a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 4 2 4 2-3 1-8 3-13z" fill="#f0702a" /><path d="M16 15c1 3 4 4 4 8a4 4 0 0 1-8 0c0-3 3-4 4-8z" fill="#ffd257" stroke="none"/></g><rect x="10" y="26" width="2" height="4" rx="1" fill="#6b4526" /></g></svg></div><h4>Пожар в лесу</h4></div>
 <p>Поджигает лес рядом со стримером.</p>
 <p class="price">600 баллов</p>
 <p>Напишите в награде: «пожар»</p>
@@ -509,7 +634,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
 <li data-price="2000">
-<h4>Землетрясение</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M2 13h28v15H2z" fill="#7a5c3e" /><path d="M2 13h28v4H2z" fill="#5f8a3f" /><path d="M17 13l-4 6 5 3-3 6h5l1-6-4-3 3-6z" fill="#141314" /><path d="M5 8l3-3 3 3M21 8l3-3 3 3" fill="none" stroke="#e8e8e8" stroke-width="1.8" stroke-linecap="round"/></g></svg></div><h4>Землетрясение</h4></div>
 <p>Трясёт землю и понемногу повреждает почти все постройки вокруг.</p>
 <p class="price">2 000 баллов</p>
 <p>Напишите в награде: «землетрясение»</p>
@@ -517,7 +642,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
 <li data-price="2000">
-<h4>Гроза</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M7 17a6 6 0 0 1 1-12 8 8 0 0 1 14 1 5.5 5.5 0 0 1 2 11z" fill="#77818c" /><g transform="translate(8 11) scale(0.62)"><path d="M18 2L7 18h7l-3 12L25 13h-8z" fill="#ffe45c" /></g></g></svg></div><h4>Гроза</h4></div>
 <p>Молнии с Фульгоры бьют рядом со стримером. Куда попала молния, там постройкам конец.</p>
 <p class="price">2 000 баллов</p>
 <p>Напишите в награде: «гроза»</p>
@@ -525,7 +650,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
 <li data-price="3000">
-<h4>Вражеский паукотрон</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M12 14L5 7 2 24M12 17l-6 1-1 11M20 14l7-7 3 17M20 17l6 1 1 11" fill="none" stroke="#141314" stroke-width="3.6" stroke-linecap="round"/><path d="M12 14L5 7 2 24M12 17l-6 1-1 11M20 14l7-7 3 17M20 17l6 1 1 11" fill="none" stroke="#8b8f94" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="16" cy="15" rx="7" ry="6" fill="#c94a3d" /><circle cx="13.5" cy="14" r="1.5" fill="#ffd257" stroke="none"/><circle cx="18.5" cy="14" r="1.5" fill="#ffd257" stroke="none"/></g></svg></div><h4>Вражеский паукотрон</h4></div>
 <p>Гонится за стримером и стреляет ракетами. Чем дальше развился стример, тем он сильнее.</p>
 <p class="price">3 000 баллов</p>
 <p>Напишите в награде: «паукотрон»</p>
@@ -533,7 +658,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
 <li data-price="2000">
-<h4>Вонючка</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M6 28q-2-6 4-7-2-5 4-6-1-5 4-8 0 4 3 5 3 2 1 5 5 1 3 5 4 2 2 6z" fill="#7a5230" /><path d="M4 14q2-3 0-6M28 16q-2-3 0-6" fill="none" stroke="#a6e04a" stroke-width="2" stroke-linecap="round"/></g></svg></div><h4>Вонючка</h4></div>
 <p>Рядом появляется непонятное нечто и полминуты выпускает жуткое загрязнение.</p>
 <p class="price">2 000 баллов</p>
 <p>Напишите в награде: «вонючка»</p>
@@ -541,7 +666,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
 <li data-price="600">
-<h4>Кусака-химик</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M12 3h8v3h-1v7l8 13a2 2 0 0 1-2 3H7a2 2 0 0 1-2-3l8-13V6h-1z" fill="#d7e6ea" /><path d="M9.5 20h13l4 7H5.5z" fill="#8fd43a" /><circle cx="14" cy="24" r="1.4" fill="#e6ffc2" stroke="none"/><circle cx="19" cy="22.5" r="1.2" fill="#e6ffc2" stroke="none"/></g></svg></div><h4>Кусака-химик</h4></div>
 <p>Прибегает и кидается в стримера ядовитыми гранатами.</p>
 <p class="price">600 баллов</p>
 <p>Напишите в награде: «химик»</p>
@@ -549,7 +674,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
 <li data-price="1000">
-<h4>Тормозуха</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M13 2h6v7l3 4v15a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V13l3-4z" fill="#7a4fa0" /><rect x="10" y="16" width="12" height="8" rx="0" fill="#efe6d0" /><path d="M13 20h6" fill="none" stroke="#141314" stroke-width="1.8" stroke-linecap="round"/></g></svg></div><h4>Тормозуха</h4></div>
 <p>Стример хлебнул тормозухи и минуту еле бегает.</p>
 <p class="price">1 000 баллов</p>
 <p>Напишите в награде: «тормозуха»</p>
@@ -557,7 +682,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
 <li data-price="4000">
-<h4>Телепортация</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="16" cy="24" rx="13" ry="5" fill="#3a56b0" /><ellipse cx="16" cy="23" rx="8" ry="2.6" fill="#9fc4ff" stroke="none"/><path d="M16 1l7 8h-4v10h-6V9H9z" fill="#9fc4ff" /></g></svg></div><h4>Телепортация</h4></div>
 <p>Стримера закидывает в случайное место. Секунд тридцать бежать обратно.</p>
 <p class="price">4 000 баллов</p>
 <p>Напишите в награде: «телепорт»</p>
@@ -565,7 +690,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
 <li data-price="600">
-<h4>Бардак</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><rect x="3" y="18" width="10" height="10" rx="1" fill="#a8703a" /><g transform="translate(14 1) scale(0.45)"><path d="M13.5 2h5l.8 4 2.7 1.1L25.4 4.8l3.5 3.5-2.3 3.4 1.1 2.7 4 .8v3.6l-4 .8-1.1 2.7 2.3 3.4-3.5 3.5-3.4-2.3-2.7 1.1-.8 4h-5l-.8-4L10 25.9l-3.4 2.3-3.5-3.5 2.3-3.4L4.3 18.6l-4-.8v-3.6l4-.8 1.1-2.7L3.1 7.3 6.6 3.8 10 6.1l2.7-1.1z" fill="#b9bdc0" transform="translate(1.3 1.3) scale(.92)"/><circle cx="16" cy="16" r="5" fill="#2b2a2b" /></g><circle cx="23" cy="23" r="5" fill="#c9662a" /><rect x="4" y="5" width="7" height="7" rx="1" fill="#5f8a3f" transform="rotate(20 7 8)"/><path d="M16 19l-2 3M15 13l2 2" fill="none" stroke="#e8e8e8" stroke-width="1.6" stroke-linecap="round"/></g></svg></div><h4>Бардак</h4></div>
 <p>Половина инвентаря разлетается по земле и конвейерам.</p>
 <p class="price">600 баллов</p>
 <p>Напишите в награде: «бардак»</p>
@@ -573,7 +698,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
 <li data-price="400">
-<h4>Помойка</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M7 10h18l-2 19H9z" fill="#77797c" /><rect x="5" y="6" width="22" height="4" rx="1" fill="#9a9da1" /><rect x="12" y="3" width="8" height="3" rx="1" fill="#9a9da1" /><path d="M12 14l1 11M16 14v11M20 14l-1 11" fill="none" stroke="#141314" stroke-width="1.6" stroke-linecap="round"/></g></svg></div><h4>Помойка</h4></div>
 <p>Все свободные карманы забиваются мусором.</p>
 <p class="price">400 баллов</p>
 <p>Напишите в награде: «помойка»</p>
@@ -581,7 +706,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
 <li data-price="400">
-<h4>Беляш на вокзале</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><circle cx="16" cy="17" r="12" fill="#d8923c" /><circle cx="16" cy="17" r="5" fill="#7a4526" /><path d="M8 11q3-4 7-4M24 22q-2 3-6 4" fill="none" stroke="#f3c47a" stroke-width="2"/><circle cx="14.5" cy="16" r="1.2" fill="#b06a3a" stroke="none"/></g></svg></div><h4>Беляш на вокзале</h4></div>
 <p>Стример бежит как обычно, а потом беляш внезапно просится наружу. Минус 30% здоровья.</p>
 <p class="price">400 баллов</p>
 <p>Напишите в награде: «беляш»</p>
@@ -589,7 +714,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
 <li data-price="4000">
-<h4>Квест: бомба</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><circle cx="14" cy="19" r="10" fill="#3b3a3d" /><rect x="17" y="6" width="6" height="5" rx="1" fill="#77797c" transform="rotate(38 20 8)"/><path d="M22 7q3-5 6-2" fill="none" stroke="#c9a46a" stroke-width="2"/><circle cx="28.5" cy="4.5" r="2.5" fill="#ffd257" /><path d="M8 17q1-4 5-5" fill="none" stroke="#8d8c8d" stroke-width="2"/></g></svg></div><h4>Квест: бомба</h4></div>
 <p>Минута, чтобы добежать до бомбы и разобрать её, а по дороге ждут враги. Успел: полное здоровье и сундучок с добычей. Не успел: бомба сама придёт к стримеру.</p>
 <p class="price">4 000 баллов</p>
 <p>Напишите в награде: «бомба»</p>
@@ -597,7 +722,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Одному зрителю: раз в 5 мин</p>
 </li>
 <li data-price="1000">
-<h4>Криворукий монтажник</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M27 6l-4 4-3-1-1-3 4-4a7 7 0 0 0-9 9L3 22a4 4 0 0 0 6 6l11-11a7 7 0 0 0 7-11z" fill="#b9bdc0" /><circle cx="6.5" cy="25" r="1.5" fill="#2b2a2b" stroke="none"/><path d="M24 20q5 4 0 9M24 29l4-.5M24 29l.5-4" fill="none" stroke="#ff8a80" stroke-width="2" stroke-linecap="round"/></g></svg></div><h4>Криворукий монтажник</h4></div>
 <p>От 6 до 10 конвейеров где-то на базе повернулись не туда. Какие именно, стример не узнает: пусть ищет.</p>
 <p class="price">1 000 баллов</p>
 <p>Напишите в награде: «монтажник»</p>
@@ -605,7 +730,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
 </li>
 <li data-price="4000">
-<h4>Квест: рэкет</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><rect x="4" y="12" width="24" height="15" rx="1" fill="#a8703a" /><path d="M4 12q0-7 7-7h10q7 0 7 7z" fill="#c2874a" /><rect x="13" y="10" width="6" height="7" rx="1" fill="#ffd257" /><g transform="translate(15 14) scale(0.52)"><circle cx="16" cy="16" r="14" fill="#7fd67f" /><path d="M20 10q-8-4-8 1t8 5-8 5M16 6v20" fill="none" stroke-width="3"/></g></g></svg></div><h4>Квест: рэкет</h4></div>
 <p>Братва просит ресурсы: 3 минуты, чтобы принести их в сундук. Успел: издевательский приз. Не успел: заберут в 10 раз больше.</p>
 <p class="price">4 000 баллов</p>
 <p>Напишите в награде: «рэкет»</p>
@@ -613,7 +738,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Одному зрителю: раз в 5 мин</p>
 </li>
 <li data-price="4000">
-<h4>Квест: вражеская база</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M3 28V13l5 3v-5l5 3V9h6v5l5-3v5l5-3v15z" fill="#7a6d62" /><rect x="13" y="20" width="6" height="8" rx="1" fill="#2b2a2b" /><path d="M22 9V1l7 3-7 3" fill="#d8433a" /></g></svg></div><h4>Квест: вражеская база</h4></div>
 <p>Недалеко выросла вражеская база. Стример должен уничтожить её вовремя, иначе ударят по его базе. За победу богатая добыча.</p>
 <p class="price">4 000 баллов</p>
 <p>Напишите в награде: «база»</p>
@@ -621,7 +746,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Одному зрителю: раз в 5 мин</p>
 </li>
 <li data-price="4000">
-<h4>Квест: эвакуация инженера</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><circle cx="16" cy="9" r="5.5" fill="#e6b48c" /><path d="M5 29q0-13 11-13t11 13z" fill="#e0702a" /><path d="M9.5 8q0-7 6.5-7t6.5 7z" fill="#ffb950" /><path d="M12 18v11M20 18v11" fill="none" stroke="#ffd257" stroke-width="2"/></g></svg></div><h4>Квест: эвакуация инженера</h4></div>
 <p>Инженер застрял вдали от базы. Нужно найти его и довести домой живым через засады. Не довёл: наказание на 10 минут.</p>
 <p class="price">4 000 баллов</p>
 <p>Напишите в награде: «инженер»</p>
@@ -629,7 +754,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Одному зрителю: раз в 5 мин</p>
 </li>
 <li data-price="2000">
-<h4>Обеднение ресурсов</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M3 26l3-9 6-3 5 4 2 8z" fill="#6d6a68" /><path d="M14 26l2-12 6-4 7 7v9z" fill="#6d6a68" /><path d="M18 15l4-2 3 3M7 19l4-2" fill="none" stroke="#a5a19e"/><path d="M4 5h12v4H4z" fill="#ff8a80" /></g></svg></div><h4>Обеднение ресурсов</h4></div>
 <p>Месторождения, где стоят буры стримера, теряют 30% оставшейся руды.</p>
 <p class="price">2 000 баллов</p>
 <p>Напишите в награде: «обеднение»</p>
@@ -640,30 +765,30 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 </section>
 <section id="points-neutral" role="tabpanel" aria-labelledby="tab-points-neutral">
 <h3 class="title">Нейтральные</h3>
-<ul>
+<ul class="neutral">
 <li data-price="1000">
-<h4>Рыбный апокалипсис</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><path d="M22 16l8-7v14z" fill="#4f9fc4" /><ellipse cx="13" cy="16" rx="11" ry="7" fill="#6fc3e6" /><circle cx="7" cy="14" r="1.6" fill="#141314" stroke="none"/><path d="M13 11q3 5 0 10M17 12q2 4 0 8" fill="none" stroke="#2f7596"/></g></svg></div><h4>Рыбный апокалипсис</h4></div>
 <p>С неба падает рыба. Немного попадёт и на конвейеры.</p>
 <p class="price">1 000 баллов</p>
 <p>Напишите в награде: «рыба»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 <li data-price="4000">
-<h4>Стримерский метеоризм</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><circle cx="11" cy="17" r="7" fill="#a9b84a" /><circle cx="20" cy="13" r="7" fill="#bccb5a" /><circle cx="22" cy="21" r="6" fill="#a9b84a" /><path d="M11 24q6 4 13 0M8 14q3-3 6 0M18 10q3-3 6 1" fill="none" stroke="#6d7a24"/><path d="M3 5q2 2 0 4M8 3q2 2 0 4" fill="none" stroke="#bccb5a" stroke-width="1.8" stroke-linecap="round"/></g></svg></div><h4>Стримерский метеоризм</h4></div>
 <p>У стримера вздутие живота. Лучше не стоять рядом.</p>
 <p class="price">4 000 баллов</p>
 <p>Напишите в награде: «метеоризм»</p>
 <p class="cooldown">Не чаще, чем раз в 1 мин</p>
 </li>
 <li data-price="2000">
-<h4>Будем!</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><rect x="6" y="9" width="15" height="20" rx="2" fill="#e8a83a" /><path d="M21 13h4q3 0 3 5t-3 5h-4" fill="none" stroke-width="2.6"/><path d="M4 11q0-5 5-5 2-4 6-2 5-2 6 3 3 1 2 4z" fill="#fff7e2" /><path d="M10 15v9M14 15v9M18 15v9" fill="none" stroke="#b77718" stroke-width="1.5" stroke-linecap="round"/></g></svg></div><h4>Будем!</h4></div>
 <p>Стример минуту бегает как пьяный: быстро, но криво. А если встанет, его тошнит.</p>
 <p class="price">2 000 баллов</p>
 <p>Напишите в награде: «будем»</p>
 <p class="cooldown">Не чаще, чем раз в 1 мин</p>
 </li>
 <li data-price="2000">
-<h4>Казино</h4>
+<div class="head"><div class="slot"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#141314" stroke-width="1.3" stroke-linejoin="round"><circle cx="16" cy="16" r="14" fill="#2b2a2b" /><path d="M16 16V3.5A12.5 12.5 0 0 1 24.8 7.2z" fill="#1f1e1f" transform="rotate(0 16 16)" stroke="#ffd257" stroke-width=".8"/><path d="M16 16V3.5A12.5 12.5 0 0 1 24.8 7.2z" fill="#d8433a" transform="rotate(45 16 16)" stroke="#ffd257" stroke-width=".8"/><path d="M16 16V3.5A12.5 12.5 0 0 1 24.8 7.2z" fill="#1f1e1f" transform="rotate(90 16 16)" stroke="#ffd257" stroke-width=".8"/><path d="M16 16V3.5A12.5 12.5 0 0 1 24.8 7.2z" fill="#d8433a" transform="rotate(135 16 16)" stroke="#ffd257" stroke-width=".8"/><path d="M16 16V3.5A12.5 12.5 0 0 1 24.8 7.2z" fill="#1f1e1f" transform="rotate(180 16 16)" stroke="#ffd257" stroke-width=".8"/><path d="M16 16V3.5A12.5 12.5 0 0 1 24.8 7.2z" fill="#d8433a" transform="rotate(225 16 16)" stroke="#ffd257" stroke-width=".8"/><path d="M16 16V3.5A12.5 12.5 0 0 1 24.8 7.2z" fill="#1f1e1f" transform="rotate(270 16 16)" stroke="#ffd257" stroke-width=".8"/><path d="M16 16V3.5A12.5 12.5 0 0 1 24.8 7.2z" fill="#d8433a" transform="rotate(315 16 16)" stroke="#ffd257" stroke-width=".8"/><circle cx="16" cy="16" r="4" fill="#ffd257" /></g></svg></div><h4>Казино</h4></div>
 <p>Колесо крутится над стримером. Половина секторов хорошие, половина плохие. Есть джекпот и есть ядерка.</p>
 <p class="price">2 000 баллов</p>
 <p>Напишите в награде: «казино»</p>
