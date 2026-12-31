@@ -37,7 +37,7 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <div class="tabs h2" role="tablist" aria-label="Как запустить команду">
 <button role="tab" id="tab-donation" class="" data-for="donation" data-count="5" aria-controls="donation">За донаты <span>5</span></button>
 <button role="tab" id="tab-points" class="" data-for="points" data-count="8" aria-controls="points">За баллы канала <span>8</span></button>
-<button role="tab" id="tab-chat" class="" data-for="chat" data-count="33" aria-controls="chat">В чате <span>33</span></button>
+<button role="tab" id="tab-chat" class="" data-for="chat" data-count="38" aria-controls="chat">В чате <span>38</span></button>
 </div>
 <section id="donation" role="tabpanel" aria-labelledby="tab-donation">
 <h2 class="title">За донаты</h2>
@@ -190,8 +190,8 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="hint">Напишите слово в чат Twitch. Это бесплатно.</p>
 <div class="tabs h3" role="tablist" aria-label="Что делают команды">
 <button role="tab" id="tab-chat-good" class="good" data-for="chat-good" data-count="13" aria-controls="chat-good">Положительные <span>13</span></button>
-<button role="tab" id="tab-chat-bad" class="bad" data-for="chat-bad" data-count="17" aria-controls="chat-bad">Отрицательные <span>17</span></button>
-<button role="tab" id="tab-chat-neutral" class="neutral" data-for="chat-neutral" data-count="3" aria-controls="chat-neutral">Нейтральные <span>3</span></button>
+<button role="tab" id="tab-chat-bad" class="bad" data-for="chat-bad" data-count="21" aria-controls="chat-bad">Отрицательные <span>21</span></button>
+<button role="tab" id="tab-chat-neutral" class="neutral" data-for="chat-neutral" data-count="4" aria-controls="chat-neutral">Нейтральные <span>4</span></button>
 </div>
 <section id="chat-good" role="tabpanel" aria-labelledby="tab-chat-good">
 <h3 class="title">Положительные</h3>
@@ -396,6 +396,34 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
 <p class="cooldown">Одному зрителю: раз в 5 мин</p>
 </li>
+<li>
+<h4>Криворукий монтажник</h4>
+<p>От 6 до 10 конвейеров рядом со стримером повернулись не туда. Какие именно, он не узнает: пусть ищет.</p>
+<p class="price">!монтажник</p>
+<p class="cooldown">Не чаще, чем раз в 20 с</p>
+<p class="cooldown">Одному зрителю: раз в 2 мин</p>
+</li>
+<li>
+<h4>Квест: рэкет</h4>
+<p>Братва просит ресурсы: 3 минуты, чтобы принести их в сундук. Успел: издевательский приз. Не успел: заберут в 10 раз больше.</p>
+<p class="price">!рэкет</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+<p class="cooldown">Одному зрителю: раз в 5 мин</p>
+</li>
+<li>
+<h4>Квест: вражеская база</h4>
+<p>Недалеко выросла вражеская база. Стример должен уничтожить её вовремя, иначе ударят по его базе. За победу богатая добыча.</p>
+<p class="price">!база</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+<p class="cooldown">Одному зрителю: раз в 5 мин</p>
+</li>
+<li>
+<h4>Квест: эвакуация инженера</h4>
+<p>Инженер застрял вдали от базы. Нужно найти его и довести домой живым через засады. Не довёл: наказание на 10 минут.</p>
+<p class="price">!инженер</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+<p class="cooldown">Одному зрителю: раз в 5 мин</p>
+</li>
 </ul>
 </section>
 <section id="chat-neutral" role="tabpanel" aria-labelledby="tab-chat-neutral">
@@ -417,6 +445,12 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <h4>Будем!</h4>
 <p>Стример минуту бегает как пьяный: быстро, но криво. А если встанет, его тошнит.</p>
 <p class="price">!будем</p>
+<p class="cooldown">Не чаще, чем раз в 1 мин</p>
+</li>
+<li>
+<h4>Казино</h4>
+<p>Колесо крутится над стримером. Половина секторов хорошие, половина плохие. Есть джекпот и есть ядерка.</p>
+<p class="price">!казино</p>
 <p class="cooldown">Не чаще, чем раз в 1 мин</p>
 </li>
 </ul>
