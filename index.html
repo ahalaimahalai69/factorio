@@ -28,9 +28,17 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 :focus-visible { outline: 2px solid #ffb950; outline-offset: 2px; }
 .hint { margin-bottom: 16px; }
 .hint strong { color: #ffb950; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; }
+.bar .tabs { margin: 0; }
+.sorting { display: flex; gap: 4px; margin-left: auto; }
+.sorting button { position: relative; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 6px; background: #3a393a; color: #ccc; font: 600 14px/1 system-ui, sans-serif; cursor: pointer; }
+.sorting button:hover { background: #4a494a; color: #fff; }
+.sorting [aria-pressed=true], .sorting [aria-pressed=true]:hover { background: #e39827; color: #1b1a1b; }
+.sorting svg { width: 18px; height: 18px; fill: currentColor; }
+.sorting button::after { content: attr(aria-label); position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 1; padding: 6px 10px; border-radius: 6px; background: #111; color: #eee; font: 14px/1.3 system-ui, sans-serif; white-space: nowrap; visibility: hidden; pointer-events: none; }
+.sorting button:hover::after, .sorting button:focus-visible::after { visibility: visible; }
 .sorting { display: none; }
-.tabbed .sorting { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; color: #ccc; }
-.sorting select { padding: 8px 10px; border: 1px solid #666; border-radius: 6px; background: #1e1d1e; color: #eee; font: inherit; }
+.tabbed .sorting { display: flex; }
 .price { margin-top: auto; color: #ffb950; font-size: 20px; font-weight: 600; }
 .cooldown { color: #bbb; font-size: 14px; }
 </style>
@@ -38,20 +46,19 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <h1>Вмешайтесь в игру</h1>
 <p>Эти команды сразу срабатывают в Factorio на стриме.</p>
 </header>
-<div class="tabs h2" role="tablist" aria-label="Как запустить команду">
+<div class="bar"><div class="tabs h2" role="tablist" aria-label="Как запустить команду">
 <button role="tab" id="tab-donation" class="" data-for="donation" data-count="40" aria-controls="donation">За донаты <span>40</span></button>
 <button role="tab" id="tab-points" class="" data-for="points" data-count="40" aria-controls="points">За баллы канала <span>40</span></button>
 <button role="tab" id="tab-chat" class="" data-for="chat" data-count="40" aria-controls="chat">В чате <span>40</span></button>
-</div>
+</div></div>
 <section id="donation" role="tabpanel" aria-labelledby="tab-donation">
 <h2 class="title">За донаты</h2>
 <p class="hint"><strong>Отправьте ровно указанную сумму и напишите в тексте доната слово команды.</strong> С другой суммой или без слова команда не сработает, а донат вернуть нельзя.</p>
-<label class="sorting">Сортировка <select><option value="">Обычный порядок</option><option value="name">По алфавиту</option><option value="1">Сначала дешёвые</option><option value="-1">Сначала дорогие</option></select></label>
-<div class="tabs h3" role="tablist" aria-label="Что делают команды">
+<div class="bar"><div class="tabs h3" role="tablist" aria-label="Что делают команды">
 <button role="tab" id="tab-donation-good" class="good" data-for="donation-good" data-count="14" aria-controls="donation-good">Положительные <span>14</span></button>
 <button role="tab" id="tab-donation-bad" class="bad" data-for="donation-bad" data-count="22" aria-controls="donation-bad">Отрицательные <span>22</span></button>
 <button role="tab" id="tab-donation-neutral" class="neutral" data-for="donation-neutral" data-count="4" aria-controls="donation-neutral">Нейтральные <span>4</span></button>
-</div>
+</div><div class="sorting" role="group" aria-label="Сортировка"><button type="button" data-sort="" aria-label="Обычный порядок" aria-pressed="true"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="3" rx="1"/><rect x="1" y="7.5" width="16" height="3" rx="1"/><rect x="1" y="13" width="16" height="3" rx="1"/></svg></button><button type="button" data-sort="name" aria-label="По алфавиту, от А до Я" aria-pressed="false">Ая</button><button type="button" data-sort="up" aria-label="Сначала дешёвые" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="5" height="3" rx="1"/><rect x="1" y="7.5" width="10" height="3" rx="1"/><rect x="1" y="13" width="16" height="3" rx="1"/></svg></button><button type="button" data-sort="down" aria-label="Сначала дорогие" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="3" rx="1"/><rect x="1" y="7.5" width="10" height="3" rx="1"/><rect x="1" y="13" width="5" height="3" rx="1"/></svg></button></div></div>
 <section id="donation-good" role="tabpanel" aria-labelledby="tab-donation-good">
 <h3 class="title">Положительные</h3>
 <ul>
@@ -389,12 +396,11 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <section id="points" role="tabpanel" aria-labelledby="tab-points">
 <h2 class="title">За баллы канала</h2>
 <p class="hint">Нажмите на баллы канала под чатом Twitch, выберите награду с нужной ценой и напишите в ней слово. Если слово не подошло или команда на паузе, баллы вернутся.</p>
-<label class="sorting">Сортировка <select><option value="">Обычный порядок</option><option value="name">По алфавиту</option><option value="1">Сначала дешёвые</option><option value="-1">Сначала дорогие</option></select></label>
-<div class="tabs h3" role="tablist" aria-label="Что делают команды">
+<div class="bar"><div class="tabs h3" role="tablist" aria-label="Что делают команды">
 <button role="tab" id="tab-points-good" class="good" data-for="points-good" data-count="14" aria-controls="points-good">Положительные <span>14</span></button>
 <button role="tab" id="tab-points-bad" class="bad" data-for="points-bad" data-count="22" aria-controls="points-bad">Отрицательные <span>22</span></button>
 <button role="tab" id="tab-points-neutral" class="neutral" data-for="points-neutral" data-count="4" aria-controls="points-neutral">Нейтральные <span>4</span></button>
-</div>
+</div><div class="sorting" role="group" aria-label="Сортировка"><button type="button" data-sort="" aria-label="Обычный порядок" aria-pressed="true"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="3" rx="1"/><rect x="1" y="7.5" width="16" height="3" rx="1"/><rect x="1" y="13" width="16" height="3" rx="1"/></svg></button><button type="button" data-sort="name" aria-label="По алфавиту, от А до Я" aria-pressed="false">Ая</button><button type="button" data-sort="up" aria-label="Сначала дешёвые" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="5" height="3" rx="1"/><rect x="1" y="7.5" width="10" height="3" rx="1"/><rect x="1" y="13" width="16" height="3" rx="1"/></svg></button><button type="button" data-sort="down" aria-label="Сначала дорогие" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="3" rx="1"/><rect x="1" y="7.5" width="10" height="3" rx="1"/><rect x="1" y="13" width="5" height="3" rx="1"/></svg></button></div></div>
 <section id="points-good" role="tabpanel" aria-labelledby="tab-points-good">
 <h3 class="title">Положительные</h3>
 <ul>
@@ -754,12 +760,11 @@ li { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-rad
 <section id="chat" role="tabpanel" aria-labelledby="tab-chat">
 <h2 class="title">В чате</h2>
 <p class="hint">Напишите слово в чат Twitch. Это бесплатно.</p>
-<label class="sorting">Сортировка <select><option value="">Обычный порядок</option><option value="name">По алфавиту</option></select></label>
-<div class="tabs h3" role="tablist" aria-label="Что делают команды">
+<div class="bar"><div class="tabs h3" role="tablist" aria-label="Что делают команды">
 <button role="tab" id="tab-chat-good" class="good" data-for="chat-good" data-count="14" aria-controls="chat-good">Положительные <span>14</span></button>
 <button role="tab" id="tab-chat-bad" class="bad" data-for="chat-bad" data-count="22" aria-controls="chat-bad">Отрицательные <span>22</span></button>
 <button role="tab" id="tab-chat-neutral" class="neutral" data-for="chat-neutral" data-count="4" aria-controls="chat-neutral">Нейтральные <span>4</span></button>
-</div>
+</div><div class="sorting" role="group" aria-label="Сортировка"><button type="button" data-sort="" aria-label="Обычный порядок" aria-pressed="true"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="3" rx="1"/><rect x="1" y="7.5" width="16" height="3" rx="1"/><rect x="1" y="13" width="16" height="3" rx="1"/></svg></button><button type="button" data-sort="name" aria-label="По алфавиту, от А до Я" aria-pressed="false">Ая</button></div></div>
 <section id="chat-good" role="tabpanel" aria-labelledby="tab-chat-good">
 <h3 class="title">Положительные</h3>
 <ul>
@@ -1066,11 +1071,14 @@ for (const list of document.querySelectorAll('[role=tablist]')) {
 }
 const name = (card) => card.querySelector('h4').textContent;
 const byName = (a, b) => name(a).localeCompare(name(b), 'ru');
-for (const sort of document.querySelectorAll('.sorting select')) {
-  const lists = [...sort.closest('section').querySelectorAll('ul')].map((ul) => [ul, [...ul.children]]);
-  sort.onchange = () => {
-    const order = sort.value === 'name' ? byName : (a, b) => sort.value * (a.dataset.price - b.dataset.price) || byName(a, b);
-    for (const [ul, cards] of lists) ul.append(...(sort.value ? [...cards].sort(order) : cards));
+for (const sorting of document.querySelectorAll('.sorting')) {
+  const lists = [...sorting.closest('section').querySelectorAll('ul')].map((ul) => [ul, [...ul.children]]);
+  for (const button of sorting.children) button.onclick = () => {
+    for (const other of sorting.children) other.setAttribute('aria-pressed', other === button);
+    const sort = button.dataset.sort;
+    const sign = sort === 'up' ? 1 : -1;
+    const order = sort === 'name' ? byName : (a, b) => sign * (a.dataset.price - b.dataset.price) || byName(a, b);
+    for (const [ul, cards] of lists) ul.append(...(sort ? [...cards].sort(order) : cards));
   };
 }
 </script>
