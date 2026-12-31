@@ -206,7 +206,7 @@ update();
 <div class="bar"><div class="tabs h2" role="tablist" aria-label="Как запустить команду">
 <button role="tab" id="tab-donation" class="" data-for="donation" data-count="49" aria-controls="donation">За донаты <span>49</span></button>
 <button role="tab" id="tab-points" class="" data-for="points" data-count="45" aria-controls="points">За баллы канала <span>45</span></button>
-<button role="tab" id="tab-chat" class="" data-for="chat" data-count="7" aria-controls="chat">В чате <span>7</span></button>
+<button role="tab" id="tab-chat" class="" data-for="chat" data-count="8" aria-controls="chat">В чате <span>8</span></button>
 <button role="tab" id="tab-stats" class="" data-for="stats" data-count="116" aria-controls="stats">Статистика <span>116</span></button>
 <button role="tab" id="tab-achievements" class="" data-for="achievements" data-count="27" aria-controls="achievements">Ачивки <span>27</span></button>
 </div></div>
@@ -977,7 +977,7 @@ update();
 <div class="bar"><div class="tabs h3" role="tablist" aria-label="Что делают команды">
 <button role="tab" id="tab-chat-good" class="good" data-for="chat-good" data-count="3" aria-controls="chat-good">Положительные <span>3</span></button>
 <button role="tab" id="tab-chat-bad" class="bad" data-for="chat-bad" data-count="4" aria-controls="chat-bad">Отрицательные <span>4</span></button>
-<button role="tab" id="tab-chat-neutral" class="neutral" data-for="chat-neutral" data-count="0" aria-controls="chat-neutral">Нейтральные <span>0</span></button>
+<button role="tab" id="tab-chat-neutral" class="neutral" data-for="chat-neutral" data-count="1" aria-controls="chat-neutral">Нейтральные <span>1</span></button>
 </div><div class="sorting" role="group" aria-label="Сортировка"><button type="button" data-sort="" aria-label="Обычный порядок" aria-pressed="true"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="3" rx="1"/><rect x="1" y="7.5" width="16" height="3" rx="1"/><rect x="1" y="13" width="16" height="3" rx="1"/></svg></button><button type="button" data-sort="name" aria-label="По алфавиту, от А до Я" aria-pressed="false">Ая</button></div></div>
 <section id="chat-good" role="tabpanel" aria-labelledby="tab-chat-good">
 <h3 class="title">Положительные</h3>
@@ -1038,7 +1038,15 @@ update();
 </section>
 <section id="chat-neutral" role="tabpanel" aria-labelledby="tab-chat-neutral">
 <h3 class="title">Нейтральные</h3>
-<p>Здесь пока нет команд.</p>
+<ul class="neutral">
+<li data-price="0">
+<div class="head"><div class="slot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 37.5q24-3 48 0V48H0z" fill="var(--ground)"/><g fill="var(--front)"><g transform="translate(8 8)"><path d="M10 31Q10 22 10 16M23 31q0-6-1-11" fill="none" stroke="var(--front)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(0 10 9)"><path d="M10 6V1.5" fill="none" stroke="var(--window)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(45 10 9)"><path d="M10 6V1.5" fill="none" stroke="#ff5a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(90 10 9)"><path d="M10 6V1.5" fill="none" stroke="var(--window)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(135 10 9)"><path d="M10 6V1.5" fill="none" stroke="#ff5a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(180 10 9)"><path d="M10 6V1.5" fill="none" stroke="var(--window)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(225 10 9)"><path d="M10 6V1.5" fill="none" stroke="#ff5a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(270 10 9)"><path d="M10 6V1.5" fill="none" stroke="var(--window)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(315 10 9)"><path d="M10 6V1.5" fill="none" stroke="#ff5a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(0 23 15)"><path d="M23 13v-4" fill="none" stroke="#a6e04a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(60 23 15)"><path d="M23 13v-4" fill="none" stroke="#8fd4ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(120 23 15)"><path d="M23 13v-4" fill="none" stroke="#a6e04a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(180 23 15)"><path d="M23 13v-4" fill="none" stroke="#8fd4ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(240 23 15)"><path d="M23 13v-4" fill="none" stroke="#a6e04a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(300 23 15)"><path d="M23 13v-4" fill="none" stroke="#8fd4ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="5" y="28" width="22" height="3"/></g></g></svg></div><h4>Новогодний салют</h4></div>
+<p>Минута фейерверка над базой. Бесплатно, прямо из чата</p>
+<p class="price">!салют</p>
+<p class="cooldown">Не чаще, чем раз в 1 мин</p>
+<p class="cooldown">Одному зрителю: раз в 5 мин</p>
+</li>
+</ul>
 </section>
 </section>
 <section id="stats" role="tabpanel" aria-labelledby="tab-stats">
