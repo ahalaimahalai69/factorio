@@ -204,8 +204,8 @@ update();
 <p>Эти команды сразу срабатывают в Factorio на стриме.</p>
 </header>
 <div class="bar"><div class="tabs h2" role="tablist" aria-label="Как запустить команду">
-<button role="tab" id="tab-donation" class="" data-for="donation" data-count="50" aria-controls="donation">За донаты <span>50</span></button>
-<button role="tab" id="tab-points" class="" data-for="points" data-count="45" aria-controls="points">За баллы канала <span>45</span></button>
+<button role="tab" id="tab-donation" class="" data-for="donation" data-count="57" aria-controls="donation">За донаты <span>57</span></button>
+<button role="tab" id="tab-points" class="" data-for="points" data-count="52" aria-controls="points">За баллы канала <span>52</span></button>
 <button role="tab" id="tab-chat" class="" data-for="chat" data-count="8" aria-controls="chat">В чате <span>8</span></button>
 <button role="tab" id="tab-stats" class="" data-for="stats" data-count="645" aria-controls="stats">Статистика <span>645</span></button>
 <button role="tab" id="tab-achievements" class="" data-for="achievements" data-count="27" aria-controls="achievements">Ачивки <span>27</span></button>
@@ -215,7 +215,7 @@ update();
 <p class="hint"><strong>Отправьте ровно указанную сумму и напишите в тексте доната слово команды.</strong> С другой суммой или без слова команда не сработает, а донат вернуть нельзя.</p>
 <div class="bar"><div class="tabs h3" role="tablist" aria-label="Что делают команды">
 <button role="tab" id="tab-donation-good" class="good" data-for="donation-good" data-count="17" aria-controls="donation-good">Положительные <span>17</span></button>
-<button role="tab" id="tab-donation-bad" class="bad" data-for="donation-bad" data-count="26" aria-controls="donation-bad">Отрицательные <span>26</span></button>
+<button role="tab" id="tab-donation-bad" class="bad" data-for="donation-bad" data-count="33" aria-controls="donation-bad">Отрицательные <span>33</span></button>
 <button role="tab" id="tab-donation-neutral" class="neutral" data-for="donation-neutral" data-count="7" aria-controls="donation-neutral">Нейтральные <span>7</span></button>
 </div><div class="sorting" role="group" aria-label="Сортировка"><button type="button" data-sort="" aria-label="Обычный порядок" aria-pressed="true"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="3" rx="1"/><rect x="1" y="7.5" width="16" height="3" rx="1"/><rect x="1" y="13" width="16" height="3" rx="1"/></svg></button><button type="button" data-sort="name" aria-label="По алфавиту, от А до Я" aria-pressed="false">Ая</button><button type="button" data-sort="up" aria-label="Сначала дешёвые" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="5" height="3" rx="1"/><rect x="1" y="7.5" width="10" height="3" rx="1"/><rect x="1" y="13" width="16" height="3" rx="1"/></svg></button><button type="button" data-sort="down" aria-label="Сначала дорогие" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="3" rx="1"/><rect x="1" y="7.5" width="10" height="3" rx="1"/><rect x="1" y="13" width="5" height="3" rx="1"/></svg></button></div></div>
 <section id="donation-good" role="tabpanel" aria-labelledby="tab-donation-good">
@@ -478,7 +478,7 @@ update();
 </li>
 <li data-price="100">
 <div class="head"><div class="slot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 37.5q24-3 48 0V48H0z" fill="var(--ground)"/><g fill="var(--front)"><g transform="translate(8 8)"><g transform="translate(0 1) scale(1)"><path d="M3 18v-2q0-7 7-7h12q7 0 7 7v2z"/><rect x="3" y="19.5" width="26" height="11.5" rx="1"/><rect x="13" y="15" width="6" height="8" rx="1" fill="var(--window)"/></g><circle cx="25" cy="9" r="7"/><circle cx="25" cy="9" r="5.5" fill="var(--window)"/><path d="M27 7q-4-2-4 .5t4 2-4 2M25 5v8" fill="none" stroke="var(--front)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg></div><h4>Квест: рэкет</h4></div>
-<p>Братва просит ресурсы: 3 минуты, чтобы принести их в сундук. Успел: издевательский приз. Не успел: заберут в 10 раз больше.</p>
+<p>Братва просит ресурсы: 3 минуты, чтобы принести их в сундук. Успел: издевательский приз. Не успел: заберут в 10 раз больше и ударят ракетами по базе.</p>
 <p class="price">100 ₽</p>
 <p>Напишите в донате: «рэкет»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
@@ -531,6 +531,55 @@ update();
 <p class="price">500 ₽</p>
 <p>Текст доната любой</p>
 <p class="cooldown">Не чаще, чем раз в 10 с</p>
+</li>
+<li data-price="30">
+<div class="head"><div class="slot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 37.5q24-3 48 0V48H0z" fill="var(--ground)"/><g fill="var(--front)"><g transform="translate(8 8)"><g transform="rotate(0 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(45 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(90 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(135 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="4" fill="var(--window)"/></g></g></svg></div><h4>Спасибо за рыбу</h4></div>
+<p>Вся рыба улетает из карманов стримера. Всего хорошего!</p>
+<p class="price">30 ₽</p>
+<p>Напишите в донате: «улов»</p>
+<p class="cooldown">Не чаще, чем раз в 20 с</p>
+</li>
+<li data-price="100">
+<div class="head"><div class="slot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 37.5q24-3 48 0V48H0z" fill="var(--ground)"/><g fill="var(--front)"><g transform="translate(8 8)"><g transform="rotate(0 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(45 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(90 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(135 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="4" fill="var(--window)"/></g></g></svg></div><h4>Квест: охота</h4></div>
+<p>Стример должен убить много врагов за 4 минуты. Успел: добыча. Не успел: землетрясение, гроза и атака сразу.</p>
+<p class="price">100 ₽</p>
+<p>Напишите в донате: «охота»</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+</li>
+<li data-price="100">
+<div class="head"><div class="slot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 37.5q24-3 48 0V48H0z" fill="var(--ground)"/><g fill="var(--front)"><g transform="translate(8 8)"><g transform="rotate(0 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(45 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(90 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(135 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="4" fill="var(--window)"/></g></g></svg></div><h4>Квест: гонка</h4></div>
+<p>Добежать до финиша вовремя. Успел: добыча. Опоздал: 5 минут ватных ног.</p>
+<p class="price">100 ₽</p>
+<p>Напишите в донате: «гонка»</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+</li>
+<li data-price="100">
+<div class="head"><div class="slot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 37.5q24-3 48 0V48H0z" fill="var(--ground)"/><g fill="var(--front)"><g transform="translate(8 8)"><g transform="rotate(0 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(45 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(90 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(135 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="4" fill="var(--window)"/></g></g></svg></div><h4>Квест: рыбалка</h4></div>
+<p>Поймать 5 рыб за 3 минуты. Успел: добыча. Не успел: случайное проклятие на 5 минут.</p>
+<p class="price">100 ₽</p>
+<p>Напишите в донате: «рыбалка»</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+</li>
+<li data-price="100">
+<div class="head"><div class="slot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 37.5q24-3 48 0V48H0z" fill="var(--ground)"/><g fill="var(--front)"><g transform="translate(8 8)"><g transform="rotate(0 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(45 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(90 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(135 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="4" fill="var(--window)"/></g></g></svg></div><h4>Квест: стройка</h4></div>
+<p>Поставить за 3 минуты столько построек, сколько велит прораб. Не успел: бомбы по базе.</p>
+<p class="price">100 ₽</p>
+<p>Напишите в донате: «стройка»</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+</li>
+<li data-price="100">
+<div class="head"><div class="slot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 37.5q24-3 48 0V48H0z" fill="var(--ground)"/><g fill="var(--front)"><g transform="translate(8 8)"><g transform="rotate(0 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(45 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(90 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(135 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="4" fill="var(--window)"/></g></g></svg></div><h4>Квест: пятилетка</h4></div>
+<p>Завод должен выполнить план за 5 минут. Не успел: забастовка, вся база работает медленнее.</p>
+<p class="price">100 ₽</p>
+<p>Напишите в донате: «пятилетка»</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+</li>
+<li data-price="100">
+<div class="head"><div class="slot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 37.5q24-3 48 0V48H0z" fill="var(--ground)"/><g fill="var(--front)"><g transform="translate(8 8)"><g transform="rotate(0 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(45 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(90 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(135 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="4" fill="var(--window)"/></g></g></svg></div><h4>Квест: беги или замри</h4></div>
+<p>Минуту бежать без остановки или минуту не двигаться, что выпадет. Сорвался: случайное проклятие на 5 минут.</p>
+<p class="price">100 ₽</p>
+<p>Напишите в донате: «беги»</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
 </li>
 </ul>
 </section>
@@ -594,7 +643,7 @@ update();
 <p class="hint">Нажмите на баллы канала под чатом Twitch, выберите награду с нужной ценой и напишите в ней слово. Если слово не подошло или команда на паузе, баллы вернутся.</p>
 <div class="bar"><div class="tabs h3" role="tablist" aria-label="Что делают команды">
 <button role="tab" id="tab-points-good" class="good" data-for="points-good" data-count="15" aria-controls="points-good">Положительные <span>15</span></button>
-<button role="tab" id="tab-points-bad" class="bad" data-for="points-bad" data-count="24" aria-controls="points-bad">Отрицательные <span>24</span></button>
+<button role="tab" id="tab-points-bad" class="bad" data-for="points-bad" data-count="31" aria-controls="points-bad">Отрицательные <span>31</span></button>
 <button role="tab" id="tab-points-neutral" class="neutral" data-for="points-neutral" data-count="6" aria-controls="points-neutral">Нейтральные <span>6</span></button>
 </div><div class="sorting" role="group" aria-label="Сортировка"><button type="button" data-sort="" aria-label="Обычный порядок" aria-pressed="true"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="3" rx="1"/><rect x="1" y="7.5" width="16" height="3" rx="1"/><rect x="1" y="13" width="16" height="3" rx="1"/></svg></button><button type="button" data-sort="name" aria-label="По алфавиту, от А до Я" aria-pressed="false">Ая</button><button type="button" data-sort="up" aria-label="Сначала дешёвые" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="5" height="3" rx="1"/><rect x="1" y="7.5" width="10" height="3" rx="1"/><rect x="1" y="13" width="16" height="3" rx="1"/></svg></button><button type="button" data-sort="down" aria-label="Сначала дорогие" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="3" rx="1"/><rect x="1" y="7.5" width="10" height="3" rx="1"/><rect x="1" y="13" width="5" height="3" rx="1"/></svg></button></div></div>
 <section id="points-good" role="tabpanel" aria-labelledby="tab-points-good">
@@ -868,7 +917,7 @@ update();
 </li>
 <li data-price="4000">
 <div class="head"><div class="slot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 37.5q24-3 48 0V48H0z" fill="var(--ground)"/><g fill="var(--front)"><g transform="translate(8 8)"><g transform="translate(0 1) scale(1)"><path d="M3 18v-2q0-7 7-7h12q7 0 7 7v2z"/><rect x="3" y="19.5" width="26" height="11.5" rx="1"/><rect x="13" y="15" width="6" height="8" rx="1" fill="var(--window)"/></g><circle cx="25" cy="9" r="7"/><circle cx="25" cy="9" r="5.5" fill="var(--window)"/><path d="M27 7q-4-2-4 .5t4 2-4 2M25 5v8" fill="none" stroke="var(--front)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg></div><h4>Квест: рэкет</h4></div>
-<p>Братва просит ресурсы: 3 минуты, чтобы принести их в сундук. Успел: издевательский приз. Не успел: заберут в 10 раз больше.</p>
+<p>Братва просит ресурсы: 3 минуты, чтобы принести их в сундук. Успел: издевательский приз. Не успел: заберут в 10 раз больше и ударят ракетами по базе.</p>
 <p class="price">4 000 баллов</p>
 <p>Напишите в награде: «рэкет»</p>
 <p class="cooldown">Не чаще, чем раз в 2 мин</p>
@@ -921,6 +970,62 @@ update();
 <p>Напишите в награде: «темнота»</p>
 <p class="cooldown">Не чаще, чем раз в 10 с</p>
 <p class="cooldown">Одному зрителю: раз в 2 мин</p>
+</li>
+<li data-price="600">
+<div class="head"><div class="slot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 37.5q24-3 48 0V48H0z" fill="var(--ground)"/><g fill="var(--front)"><g transform="translate(8 8)"><g transform="rotate(0 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(45 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(90 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(135 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="4" fill="var(--window)"/></g></g></svg></div><h4>Спасибо за рыбу</h4></div>
+<p>Вся рыба улетает из карманов стримера. Всего хорошего!</p>
+<p class="price">600 баллов</p>
+<p>Напишите в награде: «улов»</p>
+<p class="cooldown">Не чаще, чем раз в 20 с</p>
+<p class="cooldown">Одному зрителю: раз в 1 мин</p>
+</li>
+<li data-price="4000">
+<div class="head"><div class="slot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 37.5q24-3 48 0V48H0z" fill="var(--ground)"/><g fill="var(--front)"><g transform="translate(8 8)"><g transform="rotate(0 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(45 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(90 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(135 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="4" fill="var(--window)"/></g></g></svg></div><h4>Квест: охота</h4></div>
+<p>Стример должен убить много врагов за 4 минуты. Успел: добыча. Не успел: землетрясение, гроза и атака сразу.</p>
+<p class="price">4 000 баллов</p>
+<p>Напишите в награде: «охота»</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+<p class="cooldown">Одному зрителю: раз в 5 мин</p>
+</li>
+<li data-price="4000">
+<div class="head"><div class="slot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 37.5q24-3 48 0V48H0z" fill="var(--ground)"/><g fill="var(--front)"><g transform="translate(8 8)"><g transform="rotate(0 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(45 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(90 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(135 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="4" fill="var(--window)"/></g></g></svg></div><h4>Квест: гонка</h4></div>
+<p>Добежать до финиша вовремя. Успел: добыча. Опоздал: 5 минут ватных ног.</p>
+<p class="price">4 000 баллов</p>
+<p>Напишите в награде: «гонка»</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+<p class="cooldown">Одному зрителю: раз в 5 мин</p>
+</li>
+<li data-price="4000">
+<div class="head"><div class="slot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 37.5q24-3 48 0V48H0z" fill="var(--ground)"/><g fill="var(--front)"><g transform="translate(8 8)"><g transform="rotate(0 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(45 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(90 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(135 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="4" fill="var(--window)"/></g></g></svg></div><h4>Квест: рыбалка</h4></div>
+<p>Поймать 5 рыб за 3 минуты. Успел: добыча. Не успел: случайное проклятие на 5 минут.</p>
+<p class="price">4 000 баллов</p>
+<p>Напишите в награде: «рыбалка»</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+<p class="cooldown">Одному зрителю: раз в 5 мин</p>
+</li>
+<li data-price="4000">
+<div class="head"><div class="slot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 37.5q24-3 48 0V48H0z" fill="var(--ground)"/><g fill="var(--front)"><g transform="translate(8 8)"><g transform="rotate(0 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(45 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(90 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(135 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="4" fill="var(--window)"/></g></g></svg></div><h4>Квест: стройка</h4></div>
+<p>Поставить за 3 минуты столько построек, сколько велит прораб. Не успел: бомбы по базе.</p>
+<p class="price">4 000 баллов</p>
+<p>Напишите в награде: «стройка»</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+<p class="cooldown">Одному зрителю: раз в 5 мин</p>
+</li>
+<li data-price="4000">
+<div class="head"><div class="slot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 37.5q24-3 48 0V48H0z" fill="var(--ground)"/><g fill="var(--front)"><g transform="translate(8 8)"><g transform="rotate(0 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(45 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(90 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(135 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="4" fill="var(--window)"/></g></g></svg></div><h4>Квест: пятилетка</h4></div>
+<p>Завод должен выполнить план за 5 минут. Не успел: забастовка, вся база работает медленнее.</p>
+<p class="price">4 000 баллов</p>
+<p>Напишите в награде: «пятилетка»</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+<p class="cooldown">Одному зрителю: раз в 5 мин</p>
+</li>
+<li data-price="4000">
+<div class="head"><div class="slot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 37.5q24-3 48 0V48H0z" fill="var(--ground)"/><g fill="var(--front)"><g transform="translate(8 8)"><g transform="rotate(0 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(45 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(90 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><g transform="rotate(135 16 16)"><rect x="13" y="2" width="6" height="28" rx="1"/></g><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="4" fill="var(--window)"/></g></g></svg></div><h4>Квест: беги или замри</h4></div>
+<p>Минуту бежать без остановки или минуту не двигаться, что выпадет. Сорвался: случайное проклятие на 5 минут.</p>
+<p class="price">4 000 баллов</p>
+<p>Напишите в награде: «беги»</p>
+<p class="cooldown">Не чаще, чем раз в 2 мин</p>
+<p class="cooldown">Одному зрителю: раз в 5 мин</p>
 </li>
 </ul>
 </section>
